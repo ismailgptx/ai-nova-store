@@ -25,6 +25,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-functions-compat.js"></script>
 <title>AI Nova Store – AI assistants for Android, Windows, iOS and Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
@@ -434,18 +435,19 @@ body.ready .hd{animation:none}
 #instBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:#10204A;color:#fff;border:1px solid var(--line);box-shadow:0 8px 24px #0008}
 #instBar[hidden]{display:none}#instBar span{flex:1;font-size:14px}#instBar button{border:0;border-radius:999px;padding:8px 14px;background:var(--g1);color:#fff;font-weight:700;cursor:pointer}#instBar button.x2{background:transparent;font-size:18px;padding:4px 8px}
 </style>
+<link rel="stylesheet" href="market.css">
 </head>
 <body>
 <noscript><h1>AI Nova Store</h1><p>AI Nova Store is an independent store for AI assistants: chat, voice, coding and creative AI apps for Android, Windows, iOS and Web. Created by Ismail Shah (IsmailGPT X). Please turn on JavaScript to browse the apps.</p></noscript>
-<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><div class="ring"></div><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""><b>AI NOVA STORE</b><span>Discover the future of AI apps</span></div></div>
-<div id="hintBar" hidden><span>👤 <b>Menu</b> mein sab kuch hai: Sign in, apna app dalna, Install app, Help.</span><button id="hintX" type="button">Got it</button></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><div class="ring"></div><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""><b>AI NOVA STORE</b><span>Discover the Future of AI Assistants.</span></div></div>
+<div id="hintBar" hidden><span>👤 Everything is in the <b>Menu</b>: sign in, publish your assistant, install the app, help.</span><button id="hintX" type="button">Got it</button></div>
 <div id="annBar" hidden><span id="annT"></span><button id="annX" aria-label="Close">×</button></div>
-<header class="hd"><div class="in"><div class="r1"><div class="brand"><a class="logo" href="#top"><img class="lg" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt="">AI Nova <b>Store</b></a><button class="hb" id="accOpen" aria-label="Menu and account">👤</button></div><div class="acts"><button class="hb" id="adminOpen" hidden aria-label="Upload app">+<span class="hide-s"> Upload</span></button><button class="hb" id="langBtn" aria-label="Language">हिं</button><button class="hb" id="authBtn">Sign in</button><button class="hb" id="subOpen" hidden aria-label="Submit your AI">＋<span class="hide-s"> Submit your AI</span></button><button class="hb" id="dashOpen" hidden aria-label="Dashboard">📊</button><button class="hb" id="revOpen" hidden>📝<span class="hide-s"> Reviews</span> <span class="cnt" id="rvn">0</span></button><button class="hb" id="cartBtn" aria-label="Cart" hidden>🛒<span class="hide-s"> Cart</span> <span class="cnt" id="cn">0</span></button></div></div><form class="sb" id="sf" role="search"><select id="sCat" aria-label="Category"><option value="All">All</option><option value="AI Assistant">AI</option><option value="Voice Assistant">Voice</option><option value="Coding Assistant">Coding</option><option value="Creative Assistant">Creative</option></select><input id="q" type="search" placeholder="Search AI assistants" aria-label="Search"><button type="button" id="micBtn" aria-label="Voice search" hidden style="background:transparent;border:0;color:inherit;font-size:18px;padding:0 10px;cursor:pointer">🎤</button><button type="submit" aria-label="Search">⌕</button></form></div>
-<div class="fl" id="fl" role="group" aria-label="Filters"><button class="fc" data-fo="Android">Android</button><button class="fc" data-fo="Windows">Windows</button><button class="fc" data-fo="iOS">iOS</button><button class="fc" data-fo="Web">Web</button><span class="fs"></span><button class="fc" data-fw>♡ Wishlist</button><button class="fc" data-fv>✓ Verified</button><button class="fc" data-f4>4★ &amp; up</button><button class="fc" data-fclear hidden>✕ Clear</button></div>
+<header class="hd"><div class="in"><div class="r1"><div class="brand"><a class="logo" href="#top"><img class="lg" src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt="">AI Nova <b>Store</b></a><button class="hb" id="accOpen" aria-label="Menu and account">👤</button></div><div class="acts"><button class="hb" id="adminOpen" hidden aria-label="Upload app">+<span class="hide-s"> Upload</span></button><button class="hb" id="langBtn" aria-label="Language">हिं</button><button class="hb" id="authBtn">Sign in</button><button class="hb" id="subOpen" hidden aria-label="Submit your AI">＋<span class="hide-s"> Submit your AI</span></button><button class="hb" id="dashOpen" hidden aria-label="Dashboard">📊</button><button class="hb" id="revOpen" hidden>📝<span class="hide-s"> Reviews</span> <span class="cnt" id="rvn">0</span></button><button class="hb" id="cartBtn" aria-label="Cart" hidden>🛒<span class="hide-s"> Cart</span> <span class="cnt" id="cn">0</span></button></div></div><form class="sb" id="sf" role="search"><select id="sCat" aria-label="Category"><option value="All">All</option><option value="AI Assistant">Chat</option><option value="Voice Assistant">Voice</option><option value="Coding Assistant">Coding</option><option value="Creative Assistant">Creative</option><option value="Personal Assistant">Personal</option><option value="Study Assistant">Study</option><option value="Productivity Assistant">Productivity</option></select><input id="q" type="search" placeholder="Search AI assistants" aria-label="Search"><button type="button" id="micBtn" aria-label="Voice search" hidden style="background:transparent;border:0;color:inherit;font-size:18px;padding:0 10px;cursor:pointer">🎤</button><button type="submit" aria-label="Search">⌕</button></form></div>
+<div class="fl" id="fl" role="group" aria-label="Filters"><button class="fc" data-fp="free">Free</button><button class="fc" data-fp="paid">Paid</button><span class="fs"></span><button class="fc" data-fo="Android">Android</button><button class="fc" data-fo="Windows">Windows</button><button class="fc" data-fo="iOS">iOS</button><button class="fc" data-fo="Web">Web</button><span class="fs"></span><button class="fc" data-fw>♡ Wishlist</button><button class="fc" data-fv>✓ Verified</button><button class="fc" data-f4>4★ &amp; up</button><button class="fc" data-fclear hidden>✕ Clear</button></div>
 <div class="fl" id="dynRow" hidden aria-label="Tags and languages"></div>
-<nav class="sub" id="sub"><button data-cat="All" class="on">☰ All</button><button data-cat="AI Assistant">AI Assistants</button><button data-cat="Voice Assistant">Voice AI</button><button data-cat="Coding Assistant">Coding AI</button><button data-cat="Creative Assistant">Creative AI</button></nav></header>
+<nav class="sub" id="sub" aria-label="Categories"><button data-cat="All" class="on">☰ All</button><button data-cat="AI Assistant">Chat</button><button data-cat="Voice Assistant">Voice</button><button data-cat="Coding Assistant">Coding</button><button data-cat="Creative Assistant">Creative</button><button data-cat="Personal Assistant">Personal</button><button data-cat="Study Assistant">Study</button><button data-cat="Productivity Assistant">Productivity</button></nav></header>
 
-<section class="ban" id="top"><div class="w"><span class="pill" id="bl">✦ AI NOVA STORE</span><h1 id="bt">Find the right AI assistant</h1><p id="bp">Chat, voice, coding and creativity, all in one store.</p><button class="cta" id="bc" data-go="res">Shop now</button><div class="hdots" id="hdots"></div></div><div class="orb" aria-hidden="true"><svg class="orbit" viewBox="0 0 400 400"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E0FF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient></defs><g fill="none" stroke="url(#og)"><ellipse cx="200" cy="200" rx="190" ry="78" transform="rotate(-24 200 200)" stroke-width="1.6" opacity=".75"/><ellipse cx="200" cy="200" rx="172" ry="62" transform="rotate(36 200 200)" stroke-width="1.1" opacity=".4"/><circle cx="200" cy="200" r="150" stroke-width="1" opacity=".22"/></g><circle cx="373.6" cy="122.7" r="5.5" fill="#46E0FF"/><circle cx="373.6" cy="122.7" r="12" fill="#46E0FF" opacity=".25"/><circle cx="62" cy="262" r="4" fill="#A06BFF"/></svg><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""></div></section>
+<section class="ban" id="top"><div class="w"><span class="pill" id="bl">✦ AI NOVA STORE</span><h1 id="bt">Discover the Future of AI Assistants.</h1><p id="bp">Chat, voice, coding, study and productivity assistants for Android, Windows, iOS and Web.</p><button class="cta" id="bc" data-go="res">Explore assistants</button><div class="hdots" id="hdots"></div></div><div class="orb" aria-hidden="true"><svg class="orbit" viewBox="0 0 400 400"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E0FF"/><stop offset="1" stop-color="#A06BFF"/></linearGradient></defs><g fill="none" stroke="url(#og)"><ellipse cx="200" cy="200" rx="190" ry="78" transform="rotate(-24 200 200)" stroke-width="1.6" opacity=".75"/><ellipse cx="200" cy="200" rx="172" ry="62" transform="rotate(36 200 200)" stroke-width="1.1" opacity=".4"/><circle cx="200" cy="200" r="150" stroke-width="1" opacity=".22"/></g><circle cx="373.6" cy="122.7" r="5.5" fill="#46E0FF"/><circle cx="373.6" cy="122.7" r="12" fill="#46E0FF" opacity=".25"/><circle cx="62" cy="262" r="4" fill="#A06BFF"/></svg><img src="nova-logo.png" onerror="this.onerror=null;this.src=NOVA_LOGO" alt=""></div></section>
 
 <main class="w">
   <div class="cats" id="cats"></div>
@@ -453,9 +455,7 @@ body.ready .hd{animation:none}
   <div class="bx" id="ytHome" hidden></div>
   <div class="bx" id="watchBar" hidden></div>
   <div id="pbRows"></div>
-  <div class="bx" id="trBox" hidden><h2>Trending now</h2><div class="hs" id="trRow"></div></div>
-  <div class="bx" id="newBox" hidden><h2>New arrivals</h2><div class="hs" id="newRow"></div></div>
-  <div class="bx" id="res"><div class="top"><h2 style="margin:0" id="rh">All apps</h2><div class="sorts" id="sorts" role="group" aria-label="Sort by"><button class="sc on" data-sort="new">Newest</button><button class="sc" data-sort="rate">Top rated</button><button class="sc" data-sort="dl">Most downloaded</button></div></div><div class="res" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
+  <div class="bx" id="res"><div class="top"><h2 style="margin:0" id="rh">All assistants</h2><div class="sorts" id="sorts" role="group" aria-label="Sort by"><button class="sc on" data-sort="new">Newest</button><button class="sc" data-sort="trend">Trending</button><button class="sc" data-sort="rate">Top rated</button><button class="sc" data-sort="dl">Most downloaded</button><button class="sc" data-sort="lo">Price: low to high</button><button class="sc" data-sort="hi">Price: high to low</button></div></div><div class="res" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
 </main>
 
 <button class="tt" id="tt">Back to top</button>
@@ -483,16 +483,11 @@ body.ready .hd{animation:none}
 <button class="b2" id="devBtn" type="button" hidden style="width:100%;margin:12px 0">Create developer account</button>
 <button class="b2" id="subNew" data-subnew style="width:100%;margin:12px 0">＋ Add your AI</button><div id="sml"></div></div></div>
 <div class="modal" id="pv"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 8px">Privacy</h2>
-<div class="desc" style="font-size:14px">• You sign in with Google or email. Your email is only used for sign-in and is never shown to other users. We do not collect your phone number or location.
-• The name you type on a review or app is public. Everything else stays hidden from other users.
-• An app you submit is private (you and the store owner only) until the owner approves it.
-• Only you can edit or ask to remove your own app. Other users cannot change it.
-• Reviews are shown only after approval. Download counts show a number only, never who downloaded.
-• The store owner can remove any content that is unsafe or misleading.</div></div></div>
+<div class="desc" style="font-size:14px">See Menu → Privacy.</div></div></div>
 <div class="lb" id="lb" hidden role="dialog" aria-label="Screenshot viewer"><button class="lbx" data-lbclose aria-label="Close">×</button><button class="lbn lbp" data-lbprev aria-label="Previous">‹</button><img id="lbi" alt=""><button class="lbn lbnx" data-lbnext aria-label="Next">›</button><div class="lbc" id="lbc"></div></div>
 <div class="modal" id="ds"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Dashboard</h2><div id="dsb"></div>
 <div id="admTools"><h3 class="dsec">Announcement banner</h3>
-<input id="anT" maxlength="140" placeholder="Naya app aa gaya! 🎉" style="width:100%"><input id="anL" maxlength="300" placeholder="Link (optional, https://…)" style="width:100%;margin-top:6px">
+<input id="anT" maxlength="140" placeholder="A new assistant is here! 🎉" style="width:100%"><input id="anL" maxlength="300" placeholder="Link (optional, https://…)" style="width:100%;margin-top:6px">
 <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="b3" id="anSave" type="button">Show banner</button><button class="b3" id="anOff" type="button">Hide banner</button></div>
 <h3 class="dsec">YouTube &amp; social links</h3>
 <p class="note" style="margin:0 0 6px">Jo box khaali rakhoge ya ✕ dabaoge wo link site se hat jayega. Bharoge to lag jayega. File badalne ki zarurat nahi.</p>
@@ -510,24 +505,25 @@ body.ready .hd{animation:none}
 <div class="modal" id="am"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button>
 <h2 id="ft" style="margin:0 0 8px">Upload an app</h2>
 <p class="note" id="noteA">Only you see this form. Images upload to the store. APK files can’t be uploaded here, so keep your APK on Google Drive or GitHub Releases and paste the https link below.</p>
-<p class="note" id="noteU" hidden>Your app is private until the store owner approves it. Use https links only. Images must be links (https://...).</p>
+<p class="note" id="noteU" hidden>Your assistant stays private until the store owner approves it. Upload images or paste https image links.</p>
 <form id="af">
 <div class="field"><label for="fN">App name *</label><input id="fN" required maxlength="45"></div>
-<div class="two"><div class="field"><label for="fC">Category *</label><select id="fC"><option>AI Assistant</option><option>Voice Assistant</option><option>Coding Assistant</option><option>Creative Assistant</option></select></div><div class="field"><label for="fP">Platform</label><select id="fP"><option>Android</option><option>Windows</option><option>iOS</option><option>Web</option></select></div></div>
-<div class="field" id="freeNote"><label>Price</label><div class="note" style="margin:0">Free. Every app in AI NOVA STORE is free. This cannot be changed.</div></div>
-<div class="two" hidden><div class="field"><label for="fPr">Price in ₹ (0 = free)</label><input id="fPr" type="number" min="0" step="1" value="0"></div><div class="field"><label for="fM">Old price ₹ (optional)</label><input id="fM" type="number" min="0" step="1"></div></div>
-<div class="two" id="rowR"><div class="field"><label for="fR">Rating 0–5 (optional)</label><input id="fR" type="number" min="0" max="5" step="0.1"></div><div class="field"><label for="fRc">Number of ratings (optional)</label><input id="fRc" type="number" min="0" step="1"></div></div>
+<div class="two"><div class="field"><label for="fC">Category *</label><select id="fC"><option value="AI Assistant">AI Chat Assistant</option><option value="Voice Assistant">AI Voice Assistant</option><option value="Coding Assistant">AI Coding Assistant</option><option value="Creative Assistant">AI Creative Assistant</option><option value="Personal Assistant">AI Personal Assistant</option><option value="Study Assistant">AI Study Assistant</option><option value="Productivity Assistant">AI Productivity Assistant</option></select></div><fieldset class="field" id="fPs"><legend>Supported platforms *</legend><div class="chk"><label><input type="checkbox" value="Android"> Android</label><label><input type="checkbox" value="Windows"> Windows</label><label><input type="checkbox" value="iOS"> iOS</label><label><input type="checkbox" value="Web"> Web</label></div></fieldset></div>
+<div class="two"><div class="field"><label for="fTy">Listing type</label><select id="fTy"><option value="free">Free</option><option value="paid">Paid (Premium)</option></select></div><div class="field" id="fldPr" hidden><label for="fPr">Price in ₹ *</label><input id="fPr" type="number" min="1" max="100000" step="1" inputmode="numeric"></div></div>
+<p class="note" id="paidNote" hidden>The download link of a paid assistant is kept private. Only verified buyers and the store owner can read it.</p>
+<div class="two" id="rowR" hidden><div class="field"><label for="fR">Rating 0–5 (optional)</label><input id="fR" type="number" min="0" max="5" step="0.1"></div><div class="field"><label for="fRc">Number of ratings (optional)</label><input id="fRc" type="number" min="0" step="1"></div></div>
 <div class="two"><div class="field"><label for="fNw">What’s new (optional)</label><input id="fNw" maxlength="200" placeholder="Bug fixes, new voice…"></div><div class="field"><label for="fSz">App size (optional)</label><input id="fSz" maxlength="12" placeholder="25 MB"></div></div>
-<div class="field"><label for="fPa">Go live on (optional — blank = abhi)</label><input id="fPa" type="datetime-local"></div>
+<div class="field"><label for="fPa">Go live on (optional, blank = now)</label><input id="fPa" type="datetime-local"></div>
 <div class="two"><div class="field"><label for="fPm">Permissions the app needs (comma separated)</label><input id="fPm" maxlength="120" placeholder="Microphone, Contacts, Internet"></div><div class="field"><label for="fAg">Age rating</label><select id="fAg"><option value="">Not specified</option><option>Everyone</option><option>12+</option><option>16+</option><option>18+</option></select></div></div>
 <div class="two"><div class="field"><label for="fTg">Tags (comma separated)</label><input id="fTg" maxlength="120" placeholder="Voice, Offline, Kids safe"></div><div class="field"><label for="fLg">Languages (comma separated)</label><input id="fLg" maxlength="120" placeholder="Hindi, English"></div></div>
-<div class="two"><div class="field"><label for="fV">Version</label><input id="fV" maxlength="20" placeholder="1.0.0"></div><div class="field" id="fldDl"><label for="fDl">Starting downloads (optional)</label><input id="fDl" type="number" min="0" step="1"></div></div>
+<div class="two"><div class="field"><label for="fV">Version</label><input id="fV" maxlength="20" placeholder="1.0.0"></div><div class="field" id="fldDl" hidden><label for="fDl">Starting downloads (optional)</label><input id="fDl" type="number" min="0" step="1"></div></div>
 <div class="field"><label for="fDv">Developer name (shown publicly, optional)</label><input id="fDv" maxlength="40"></div>
 <div class="field"><label for="fS">Short description *</label><input id="fS" required maxlength="110"></div>
 <div class="field"><label for="fD">Full description</label><textarea id="fD" maxlength="1500"></textarea></div>
-<div class="field"><label for="fL">APK / download link</label><input id="fL" type="url" placeholder="https://www.mediafire.com/file/…"><div class="mf"><a class="mfb" href="https://app.mediafire.com/folder/myfiles" target="_blank" rel="noopener noreferrer">📤 MediaFire kholo aur apna APK upload karo</a>
-<ol><li>Upar ke button se MediaFire kholo (login karo; account nahi hai to mediafire.com par free banao).</li><li>Apna <b>APK upload</b> karo.</li><li>Upload hone ke baad file ke <b>Share / Copy link</b> par dabao.</li><li>Wo link neeche box mein <b>paste</b> karo.</li></ol>
-<span class="note">Har koi apne MediaFire account mein apna APK rakhta hai. Doosre ka folder link mat daalo: file ka share link hi daalo. Aapka app store owner ki manzoori ke baad dikhega.</span></div></div>
+<div class="field"><label for="fFt">Features, one per line (up to 10)</label><textarea id="fFt" maxlength="900"></textarea></div>
+<div class="field"><label for="fL">Download / access link (https)</label><input id="fL" type="url" placeholder="https://www.mediafire.com/file/…"><div class="mf"><a class="mfb" href="https://app.mediafire.com/folder/myfiles" target="_blank" rel="noopener noreferrer">📤 Open MediaFire to upload your APK</a>
+<ol><li>Open MediaFire with the button above and sign in.</li><li>Upload your <b>APK</b>.</li><li>Tap <b>Share / Copy link</b> on the file.</li><li><b>Paste</b> that link into the box above.</li></ol>
+<span class="note">Use the share link of your own file, not a folder link. Web assistants can paste their website address instead.</span></div></div>
 <div class="field"><label for="fYt">YouTube video link (optional)</label><input id="fYt" type="url" maxlength="300" placeholder="https://youtu.be/… ya youtube.com/watch?v=…"></div>
 <div class="field"><label for="fYc">YouTube channel link (optional)</label><input id="fYc" type="url" maxlength="300" placeholder="https://youtube.com/@channel"></div>
 <div class="field" id="fldIu" hidden><label for="fIu">Icon image link (https, optional)</label><input id="fIu" type="url" placeholder="https://..."></div>
@@ -545,16 +541,22 @@ const $=i=>document.getElementById(i);
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const okImg=u=>typeof u==="string"&&(u.startsWith("/_blob/")||u.startsWith("https://")||u.startsWith("data:image/")||u.startsWith("blob:"));
 const okLink=u=>typeof u==="string"&&u.startsWith("https://");
-const CATS=["AI Assistant","Voice Assistant","Coding Assistant","Creative Assistant"];
-const CN={"AI Assistant":"AI Assistants","Voice Assistant":"Voice AI","Coding Assistant":"Coding AI","Creative Assistant":"Creative AI"};
+const CATS=["AI Assistant","Voice Assistant","Coding Assistant","Creative Assistant","Personal Assistant","Study Assistant","Productivity Assistant"];
+const PLATS=["Android","Windows","iOS","Web"];
+const plats=a=>{const l=(Array.isArray(a.platforms)?a.platforms:[]).filter(x=>PLATS.includes(x));return l.length?l:(a.platform?[a.platform]:[])};
+const asPrice=v=>{const n=Math.round(num(v));return n>0&&n<=100000?n:0};
+const okPic=u=>typeof u==="string"&&(u.startsWith("https://")||u.startsWith("data:image/"));
+const CN={"AI Assistant":"AI Chat Assistants","Voice Assistant":"AI Voice Assistants","Coding Assistant":"AI Coding Assistants","Creative Assistant":"AI Creative Assistants","Personal Assistant":"AI Personal Assistants","Study Assistant":"AI Study Assistants","Productivity Assistant":"AI Productivity Assistants"};
 let db=null,assets=null,isAdmin=false,apps=[],cat="All",query="",sort="new",editing=null,loaded=false,cart=[];
 let fPrice="",fPlat=new Set(),f4=false,uid=null,canW=null,approved={},revDocs=[],currentId=null,rvStars=0,toks={},routed=false;
 let dlMap={},myDl={},userMode=false,subEditing=null,subDocs=[];
 const cs=(v,n)=>String(v==null?"":v).slice(0,n);
 const mySubs=()=>{const r=subDocs.find(x=>x.uid===uid);return r&&r.items?r.items:{}};
-const cleanSub=it=>({name:cs(it.name,45).trim()||"Untitled",category:CATS.includes(it.category)?it.category:"AI Assistant",platform:["Android","Windows","iOS","Web"].includes(it.platform)?it.platform:"Android",price:0,mrp:0,version:cs(it.version,20),short:cs(it.short,110),desc:cs(it.desc,1500),link:okLink(it.link)?cs(it.link,500):"",icon:typeof it.icon==="string"&&it.icon.startsWith("https://")?cs(it.icon,500):"",shots:(Array.isArray(it.shots)?it.shots:[]).filter(x=>typeof x==="string"&&x.startsWith("https://")).slice(0,5).map(x=>cs(x,500)),dev:cs(it.dev,40),news:cs(it.news,200),yt:ytInfo(it.yt)?cs(it.yt,300):"",ytc:(ytInfo(it.ytc)||{}).t==="c"?cs(it.ytc,300):"",log:(Array.isArray(it.log)?it.log:[]).slice(0,10).map(x=>({v:cs(x&&x.v,20),n:cs(x&&x.n,200),ts:num(x&&x.ts)})),size:cs(it.size,12),tags:lst(it.tags),langs:lst(it.langs),perms:lst(it.perms),age:["Everyone","12+","16+","18+"].includes(it.age)?it.age:""});
+const features=v=>(Array.isArray(v)?v:String(v||"").split("\n")).map(x=>String(x).replace(/[<>]/g,"").trim().slice(0,80)).filter(Boolean).slice(0,10);
+const cleanSub=it=>({name:cs(it.name,45).trim()||"Untitled",category:CATS.includes(it.category)?it.category:"AI Assistant",platform:plats(it).filter(x=>PLATS.includes(x))[0]||"Android",platforms:plats(it).filter(x=>PLATS.includes(x)),features:features(it.features),price:asPrice(it.price),mrp:0,version:cs(it.version,20),short:cs(it.short,110),desc:cs(it.desc,1500),link:okLink(it.link)?cs(it.link,500):"",icon:okPic(it.icon)?cs(it.icon,200000):"",shots:(Array.isArray(it.shots)?it.shots:[]).filter(okPic).slice(0,5).map(x=>cs(x,200000)),dev:cs(it.dev,40),news:cs(it.news,200),yt:ytInfo(it.yt)?cs(it.yt,300):"",ytc:(ytInfo(it.ytc)||{}).t==="c"?cs(it.ytc,300):"",log:(Array.isArray(it.log)?it.log:[]).slice(0,10).map(x=>({v:cs(x&&x.v,20),n:cs(x&&x.n,200),ts:num(x&&x.ts)})),size:cs(it.size,12),tags:lst(it.tags),langs:lst(it.langs),perms:lst(it.perms),age:["Everyone","12+","16+","18+"].includes(it.age)?it.age:""});
 function pendingSubs(){if(!isAdmin)return[];const o=[];subDocs.forEach(r=>Object.keys(r.items||{}).forEach(k=>{const it=r.items[k];if(it&&it.status==="pending")o.push(Object.assign({},it,{uid:r.uid,id:k}))}));return o.sort((a,b)=>num(b.ts)-num(a.ts))}
-const dlTotal=a=>Math.round(num(a.downloads))+(dlMap[a.id]||0);
+const dlTotal=a=>dlMap[a.id]||0;
+let dlWeek={};
 const fmtN=n=>{const f=(v,u)=>(Math.round(v*10)/10).toString().replace(/\.0$/,"")+u;return n<1000?String(n):n<999950?f(n/1000,"K"):f(n/1000000,"M")};
 const dcl=a=>{const n=dlTotal(a);return n>0?`<div class="dc">⬇ ${fmtN(n)} downloads</div>`:""};
 async function track(id){novaLog("download_click",{item_id:id});if(!db||!uid||canW===false||meBlocked||myDl[id])return;myDl[id]=1;try{const ref=db.doc("dl/"+uid),s=await ref.get();if(s.exists)await ref.update({["apps."+id]:Date.now()});else await ref.set({apps:{[id]:Date.now()}})}catch(e){delete myDl[id]}}
@@ -568,7 +570,7 @@ const lst=v=>(Array.isArray(v)?v:String(v||"").split(",")).map(x=>String(x).repl
 const fActive=()=>fTag.size>0||fLang.size>0||!!fPrice||fPlat.size>0||f4||fVer||fSaved||fNew;
 const clearF=()=>{fTag.clear();fLang.clear();fPrice="";fPlat.clear();f4=false;fVer=false;fSaved=false;fNew=false};
 const inCart=()=>cart.map(id=>apps.find(a=>a.id===id)).filter(a=>a&&num(a.price));
-const passF=a=>{const p=num(a.price);if(fPrice==="free"&&p)return false;if(fPrice==="paid"&&!p)return false;if(fPlat.size&&!fPlat.has(String(a.platform||"")))return false;if(f4&&num(a.rating)<4)return false;if(fVer&&!a.verified)return false;if(fSaved&&!wish.includes(a.id))return false;if(fNew&&!(num(a.created)>prevVisit))return false;if(fTag.size&&![...fTag].every(t=>(a.tags||[]).includes(t)))return false;if(fLang.size&&![...fLang].some(t=>(a.langs||[]).includes(t)))return false;return true};
+const passF=a=>{const p=num(a.price);if(fPrice==="free"&&p)return false;if(fPrice==="paid"&&!p)return false;if(fPlat.size&&!plats(a).some(x=>fPlat.has(x)))return false;if(f4&&num(a.rating)<4)return false;if(fVer&&!a.verified)return false;if(fSaved&&!wish.includes(a.id))return false;if(fNew&&!(num(a.created)>prevVisit))return false;if(fTag.size&&![...fTag].every(t=>(a.tags||[]).includes(t)))return false;if(fLang.size&&![...fLang].some(t=>(a.langs||[]).includes(t)))return false;return true};
 function syncChips(){const fl=$("fl");fl.querySelectorAll("[data-fp]").forEach(b=>{const on=b.dataset.fp===fPrice;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
  fl.querySelectorAll("[data-fo]").forEach(b=>{const on=fPlat.has(b.dataset.fo);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
  const bw=fl.querySelector("[data-fw]");bw.classList.toggle("on",fSaved);bw.setAttribute("aria-pressed",fSaved);const bv=fl.querySelector("[data-fv]");bv.classList.toggle("on",fVer);bv.setAttribute("aria-pressed",fVer);const b4=fl.querySelector("[data-f4]");b4.classList.toggle("on",f4);b4.setAttribute("aria-pressed",f4);fl.querySelector("[data-fclear]").hidden=!fActive()}
@@ -585,13 +587,13 @@ function bumpCart(){const n=inCart().length,c=$("cn");c.textContent=n;c.classLis
 const saveCart=()=>{try{localStorage.setItem("nova_cart",JSON.stringify(cart))}catch(e){}};
 const num=v=>{const n=Number(v);return isFinite(n)&&n>0?n:0};
 const hue=n=>[...String(n)].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,7);
-const ico=a=>{if(okImg(a.icon))return `<img src="${safe(a.icon)}" alt="">`;const h=hue(a.name);return `<span class="tl" style="background:linear-gradient(135deg,hsl(${h} 72% 48%),hsl(${(h+45)%360} 70% 34%))">${safe((a.name||"✦").trim().charAt(0).toUpperCase())}</span>`};
+const ico=a=>{if(okImg(a.icon))return `<img src="${safe(a.icon)}" alt="" loading="lazy" decoding="async">`;const h=hue(a.name);return `<span class="tl" style="background:linear-gradient(135deg,hsl(${h} 72% 48%),hsl(${(h+45)%360} 70% 34%))">${safe((a.name||"✦").trim().charAt(0).toUpperCase())}</span>`};
 const stars=r=>{r=Math.round(num(r));return "★".repeat(r)+"☆".repeat(5-r)};
 function priceHtml(a){const p=num(a.price),m=num(a.mrp);
  let h=p?`<span class="cur">₹</span><span class="amt">${p.toLocaleString("en-IN")}</span>`:`<span class="amt free">Free</span>`;
  if(m>p&&m)h+=`<span class="mrp">₹${m.toLocaleString("en-IN")}</span>`+(p?`<span class="off">(${Math.round((m-p)*100/m)}% off)</span>`:"");return h}
 const rate=a=>num(a.rating)?`<div class="rt"><span class="st" aria-label="${num(a.rating)} out of 5">${stars(a.rating)}</span> ${num(a.ratings)?"("+num(a.ratings).toLocaleString("en-IN")+")":""}</div>`:"";
-const getBtn=a=>num(a.price)?`<button class="ab" data-add="${safe(a.id)}">Add to cart</button>`:(okLink(a.link)?`<a class="ab" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Download</a>`:`<button class="ab" data-d="${safe(a.id)}">Download</button>`);
+const getBtn=a=>num(a.price)?(window.paidCardBtn?paidCardBtn(a):`<button class="ab" data-d="${safe(a.id)}">View</button>`):(okLink(a.link)?`<a class="ab" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Download</a>`:`<button class="ab" data-d="${safe(a.id)}">Download</button>`);
 
 
 function lbShow(){const n=lbList.length;$("lbi").src=lbList[lbI];$("lbc").textContent=n>1?(lbI+1)+" / "+n:"";$("lb").querySelectorAll(".lbn").forEach(b=>b.hidden=n<2)}
@@ -604,8 +606,8 @@ function lbStep(d){if(lbList.length<2)return;lbI=(lbI+d+lbList.length)%lbList.le
  el.addEventListener("click",e=>{if(e.target===el)closeLb()})})();
 function paintHero(){
  const f=heroList[heroI];
- $("bt").textContent=f?f.name:"Find the right AI assistant";$("bp").textContent=f?f.short:"Chat, voice, coding and creativity, all in one store.";
- $("bc").dataset.go=f?"":"res";$("bc").dataset.d=f?f.id:"";$("bc").textContent=f?"See details":"Shop now";
+ $("bt").textContent=f?f.name:"Discover the Future of AI Assistants.";$("bp").textContent=f?f.short:"Chat, voice, coding, study and productivity assistants for Android, Windows, iOS and Web.";
+ $("bc").dataset.go=f?"":"res";$("bc").dataset.d=f?f.id:"";$("bc").textContent=f?"See details":"Explore assistants";
  $("bl").textContent=f?"★ Featured app":"✦ AI NOVA STORE";
  $("hdots").innerHTML=heroList.length>1?heroList.map((x,i)=>`<button type="button" class="hd-dot${i===heroI?" on":""}" data-hero="${i}" aria-label="Featured app ${i+1}"></button>`).join(""):""}
 function startHeroTimer(){clearInterval(heroT);heroT=null;
@@ -616,7 +618,7 @@ function hrt(a){const on=wish.includes(a.id);return `<button class="hrt${on?" on
 function paintWish(b){const on=wish.includes(b.dataset.wish);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=b.classList.contains("hrt")?(on?"♥":"♡"):(on?"♥ Saved":"♡ Save for later")}
 const badge=a=>{const w=7*86400000,n=Date.now(),lt=a.log&&a.log[0]?num(a.log[0].ts):0;return num(a.created)&&n-num(a.created)<w?'<span class="bdg">NEW</span>':lt&&n-lt<w?'<span class="bdg up">UPDATED</span>':""};
 const dcShort=a=>{const n=dlTotal(a);return n>0?fmtN(n)+"+ downloads":""};
-const card=a=>{const p=num(a.price),r=num(a.rating);return `<article class="pc ps">${hrt(a)}<button class="pimg" data-d="${safe(a.id)}" aria-label="${safe(a.name)}">${ico(a)}</button><div class="pb"><button class="pt" data-d="${safe(a.id)}">${safe(a.name)}${a.verified?'<span class="vf" title="Verified by AI NOVA" aria-label="Verified">✓</span>':""}</button><div class="pcat">${safe(a.dev||a.category)}</div>${num(a.publishAt)>Date.now()?`<div class="pmeta"><span>⏰ Goes live ${safe(fdate(a.publishAt))}</span></div>`:""}<div class="pmeta">${badge(a)}${r?`<span>${r.toFixed(1)} ★</span>`:""}<span>${safe(a.platform||a.category)}</span>${dcShort(a)?`<span>${safe(dcShort(a))}</span>`:""}</div><div class="pact">${p?`<span class="ppr">₹${p.toLocaleString("en-IN")}</span>`:`<span class="ppr fr">Free</span>`}${getBtn(a)}</div></div></article>`};
+const card=a=>{const p=num(a.price),r=num(a.rating);return `<article class="pc ps">${hrt(a)}<button class="pimg" data-d="${safe(a.id)}" aria-label="${safe(a.name)}">${ico(a)}</button><div class="pb"><button class="pt" data-d="${safe(a.id)}">${safe(a.name)}${a.verified?'<span class="vf" title="Verified by AI NOVA" aria-label="Verified">✓</span>':""}</button><div class="pcat">${safe(a.dev||a.category)}</div>${num(a.publishAt)>Date.now()?`<div class="pmeta"><span>⏰ Goes live ${safe(fdate(a.publishAt))}</span></div>`:""}<div class="pmeta">${p?'<span class="tag prem">Premium</span>':'<span class="tag free">Free</span>'}${badge(a)}${r?`<span>${r.toFixed(1)} ★</span>`:""}<span>${safe(plats(a).join(" · ")||a.category)}</span>${dcShort(a)?`<span>${safe(dcShort(a))}</span>`:""}</div><div class="pact">${p?`<span class="ppr">₹${p.toLocaleString("en-IN")}</span>`:`<span class="ppr fr">Free</span>`}${getBtn(a)}</div></div></article>`};
 
 
 let myRep={};
@@ -658,22 +660,24 @@ const pendingDevs=()=>isAdmin?devDocs.filter(d=>d.status==="pending").sort((a,b)
 function paintAcc(){const u=!!uid,ds=isAdmin?"Admin":myDev?(myDev.status==="approved"?"✔ Approved":myDev.status==="rejected"?"Not approved":"⏳ Waiting"):"Not created";
  const row=(k,i,t,sub,cls)=>`<button class="accr${cls?" "+cls:""}" data-acc="${k}"><span class="ai">${i}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></button>`;
  $("accB").innerHTML=`<p class="note" style="margin:0 0 8px">${u?"Signed in":"You are not signed in."}</p>
- ${u?"":row("signin","🔑","Sign in / Create account","Google ya email se")}
- ${u?row("saved","❤️","Saved apps","Jo apps aapne save kiye"):""}
- ${row("dev","📤","Add your AI (Developer)",u?"Developer account: "+ds:"Pehle sign in karo")}
- ${u?row("reports","🚩","My reports","Aapki report par kya hua"):""}
- ${row("install","📲","Install this store as an app","Home screen par icon")}
+ ${u?"":row("signin","🔑","Sign in / Create account","With Google or email")}
+ ${u?row("saved","❤️","Saved apps","Assistants you saved"):""}
+ ${u?row("account","👤","My account","Downloads, purchases, reviews, wishlist, notifications"):""}
+  ${row("dev","📤","Add your AI (Developer)",u?"Developer account: "+ds:"Sign in first")}
+ ${u?row("reports","🚩","My reports","What happened to your reports"):""}
+ ${row("install","📲","Install this store as an app","Add to your home screen")}
  ${row("lang","🌐","Language","English / हिंदी")}
- ${row("share","📣","Share this store","Dosto ko bhejo")}
- ${u?row("feedback","💬","Send feedback / idea","Store owner ko batao"):""}
- <details class="hlp"><summary>❓ How to use this store</summary><ol><li><b>App dhundho:</b> upar search karo ya Category / Free / Android chips dabao.</li><li><b>Download:</b> app dabao → <b>Download</b> button.</li><li><b>Save, review, report:</b> sign in karo. App page par ♡ Save, ★ review aur Report this app milta hai.</li><li><b>Apna app dalna:</b> Developer account banao → manzoori ke baad “Add your AI” → MediaFire par APK daalo → link paste karo.</li><li><b>Sign out:</b> is Menu mein sabse neeche.</li></ol></details>
+ ${row("share","📣","Share this store","Send to friends")}
+ ${u?row("feedback","💬","Send feedback / idea","Tell the store owner"):""}
+ <details class="hlp"><summary>❓ How to use this store</summary><ol><li><b>Find:</b> search above, or use the category, price and platform chips.</li><li><b>Get:</b> open an assistant, then tap <b>Download</b> or <b>Buy Now</b>.</li><li><b>Save, review, report:</b> sign in first.</li><li><b>Publish:</b> create a developer account, wait for approval, then tap “Add your AI”.</li><li><b>Sign out:</b> at the bottom of this menu.</li></ol></details>
  ${followHtml()}
  <div class="accl"><a href="#top" data-info="about">About</a><a href="#top" data-info="contact">Contact</a><a href="#top" data-info="privacy">Privacy</a><a href="#top" data-info="terms">Terms</a></div>
- ${u?row("signout","⎋","Sign out","Pakka poochega","danger"):""}`}
+ ${u?row("signout","⎋","Sign out","Asks you to confirm","danger"):""}`}
 let rawApps=[],dlDays={},annDoc=null,cpText="",cpApplied=null;
 const toLoc=t=>{t=num(t);if(!t)return"";const d=new Date(t-new Date(t).getTimezoneOffset()*60000);return d.toISOString().slice(0,16)};
 const isLive=a=>isAdmin||!(num(a.publishAt)>Date.now());
-function applySched(){apps=rawApps.filter(isLive)}
+const withStats=a=>{const l=approved[a.id]||[];return Object.assign({},a,{rating:l.length?Math.round(l.reduce((t,x)=>t+num(x.stars),0)/l.length*10)/10:0,ratings:l.length})};
+function applySched(){apps=rawApps.filter(isLive).map(withStats)}
 setInterval(()=>{if(!rawApps.length)return;const n=rawApps.filter(isLive).length;if(n!==apps.length){applySched();render()}},60000);
 function paintAnn(){const b=$("annBar");let ok=annDoc&&annDoc.on&&annDoc.text;
  if(ok){try{if(localStorage.getItem("nova_ann")===String(annDoc.ts))ok=false}catch(e){}}
@@ -694,7 +698,7 @@ function saveQ(v){if(!v||v.length<2)return;qHist=[v].concat(qHist.filter(x=>x!==
 function paintCmpBar(){const b=$("cmpBar");b.hidden=!cmp.length;b.textContent="⇄ Compare ("+cmp.length+")"}
 function openCmp(){const l=cmp.map(id=>apps.find(a=>a.id===id)).filter(Boolean);
  if(l.length<2){alert("Pick at least 2 apps: open an app and tap Compare.");return}
- const rows=[["Rating",a=>num(a.rating)?num(a.rating).toFixed(1)+" ★":"—"],["Price",a=>num(a.price)?"₹"+num(a.price).toLocaleString("en-IN"):"Free"],["Platform",a=>a.platform||"—"],["Size",a=>a.size||"—"],["Version",a=>a.version||"—"],["Downloads",a=>dlTotal(a)>0?fmtN(dlTotal(a))+"+":"—"],["Languages",a=>(a.langs||[]).join(", ")||"—"],["Tags",a=>(a.tags||[]).join(", ")||"—"],["Developer",a=>a.dev||"—"]];
+ const rows=[["Rating",a=>num(a.rating)?num(a.rating).toFixed(1)+" ★":"—"],["Price",a=>num(a.price)?"₹"+num(a.price).toLocaleString("en-IN"):"Free"],["Platform",a=>plats(a).join(", ")||"—"],["Size",a=>a.size||"—"],["Version",a=>a.version||"—"],["Downloads",a=>dlTotal(a)>0?fmtN(dlTotal(a))+"+":"—"],["Languages",a=>(a.langs||[]).join(", ")||"—"],["Tags",a=>(a.tags||[]).join(", ")||"—"],["Developer",a=>a.dev||"—"]];
  $("cmpB").innerHTML=`<div style="overflow-x:auto"><table class="cmpT"><tr><th></th>${l.map(a=>`<th><button class="l" data-d="${safe(a.id)}">${safe(a.name)}</button><br><button class="l" data-cmpx="${safe(a.id)}">Remove</button></th>`).join("")}</tr>${rows.map(r=>`<tr><td>${r[0]}</td>${l.map(a=>`<td>${safe(String(r[1](a)))}</td>`).join("")}</tr>`).join("")}</table></div>`;
  closeDm();$("cmp").classList.add("show")}
 async function markHelpful(key){if(!db||!uid||canW===false||meBlocked){alert("Please sign in to mark a review as helpful.");return}
@@ -702,44 +706,33 @@ async function markHelpful(key){if(!db||!uid||canW===false||meBlocked){alert("Pl
  try{const ref=db.doc("helpful/"+uid),sn=await ref.get();if(sn.exists)await ref.update({["votes."+key]:Date.now()});else await ref.set({votes:{[key]:Date.now()}})}catch(e){delete myHelp[key];helpMap[key]=Math.max(0,(helpMap[key]||1)-1);paintRv()}}
 let recent=[];try{recent=JSON.parse(localStorage.getItem("nova_recent")||"[]");if(!Array.isArray(recent))recent=[]}catch(e){recent=[]}
 function pushRecent(id){recent=[id].concat(recent.filter(x=>x!==id)).slice(0,10);try{localStorage.setItem("nova_recent",JSON.stringify(recent))}catch(e){}}
-function paintRows(filtering){const box=$("pbRows");if(filtering||apps.length<3){box.innerHTML="";return}
- const by=(f,n)=>apps.filter(f).slice(0,n);
- const R=[["Top free",[...apps].filter(a=>!num(a.price)).sort((a,b)=>dlTotal(b)-dlTotal(a)||num(b.rating)-num(a.rating)).slice(0,10)],
-  ["Top paid",[...apps].filter(a=>num(a.price)).sort((a,b)=>dlTotal(b)-dlTotal(a)||num(b.rating)-num(a.rating)).slice(0,10)],
-  ["Top rated",[...apps].filter(a=>num(a.rating)>=4).sort((a,b)=>num(b.rating)-num(a.rating)).slice(0,10)],
-  ["Editors’ choice",by(a=>a.verified||a.featured,10)],
-  ["Recently viewed",recent.map(id=>apps.find(a=>a.id===id)).filter(Boolean)]];
- box.innerHTML=R.filter(r=>r[1].length>=2).map(r=>`<div class="bx"><h2>${r[0]}</h2><div class="hs">${r[1].map(card).join("")}</div></div>`).join("")}
 function render(){
  syncChips();
- if(!loaded)return;
+ if(!loaded||!$("cmpBar"))return;
  if(!db){$("grid").innerHTML='<div class="empty">The store is not connected to its database yet. Add your Firebase settings in firebase-config.js (see SETUP.txt).</div>';return}
  $("subOpen").hidden=!(db&&!isAdmin);
  toks=tokMap();setHero();
- const filtering=cat!=="All"||!!query||fActive();const withApps=CATS.filter(c=>apps.some(a=>a.category===c));const showCats=!filtering&&apps.length>=4&&withApps.length>=2;$("cats").hidden=!showCats;$("top").classList.toggle("solo",!showCats);
- $("cats").innerHTML=withApps.map(c=>{const l=apps.filter(a=>a.category===c).slice(0,4);
-  return `<div class="cc"><h2>${CN[c]}</h2><div class="mg">${l.length?l.map(a=>`<button class="mini" data-d="${safe(a.id)}"><div class="mi">${ico(a)}</div><span class="n">${safe(a.name)}</span></button>`).join(""):'<div class="ph">Nothing here yet.</div>'}</div><button class="see" data-cat="${c}">See all</button></div>`}).join("");
- const trend=apps.filter(a=>dlTotal(a)>0).sort((a,b)=>dlTotal(b)-dlTotal(a)).slice(0,8);$("trBox").hidden=filtering||trend.length<3;$("trRow").innerHTML=trend.map(card).join("");
+ const filtering=cat!=="All"||!!query||fActive();
+ if(window.paintHome)paintHome(filtering);
  {const nn=prevVisit?apps.filter(a=>num(a.created)>prevVisit).length:0;$("newBar").hidden=filtering||nn===0;$("nbt").textContent=nn+" new "+(nn===1?"app":"apps")+" since your last visit"}
- $("newBox").hidden=filtering||apps.length<6;$("newRow").innerHTML=apps.slice(0,8).map(card).join("");
- paintRows(filtering);paintYtHome(filtering);paintDyn();paintWatch();paintSug();paintCmpBar();
+ paintYtHome(filtering);paintDyn();paintWatch();paintSug();paintCmpBar();
  const q=query.toLowerCase();
- let l=apps.filter(a=>(cat==="All"||(cat==="__deals"?(a.featured||num(a.mrp)>num(a.price)):a.category===cat))&&[a.name,a.category,a.short,a.desc,a.dev,(a.tags||[]).join(" "),(a.langs||[]).join(" ")].join(" ").toLowerCase().includes(q)&&passF(a));
- if(sort==="lo")l.sort((a,b)=>num(a.price)-num(b.price));else if(sort==="hi")l.sort((a,b)=>num(b.price)-num(a.price));else if(sort==="rate")l.sort((a,b)=>num(b.rating)-num(a.rating));else if(sort==="dl")l.sort((a,b)=>dlTotal(b)-dlTotal(a));
- $("rh").textContent=(cat==="All"?"All apps":cat==="__deals"?"Today’s Deals":CN[cat])+" · "+l.length+(l.length===1?" result":" results");
+ let l=apps.filter(a=>(cat==="All"||(cat==="__deals"?(a.featured||num(a.mrp)>num(a.price)):a.category===cat))&&[a.name,a.category,CN[a.category],a.short,a.desc,a.dev,(a.tags||[]).join(" "),(a.langs||[]).join(" ")].join(" ").toLowerCase().includes(q)&&passF(a));
+ if(sort==="lo")l.sort((a,b)=>num(a.price)-num(b.price));else if(sort==="hi")l.sort((a,b)=>num(b.price)-num(a.price));else if(sort==="rate")l.sort((a,b)=>num(b.rating)-num(a.rating));else if(sort==="dl")l.sort((a,b)=>dlTotal(b)-dlTotal(a));else if(sort==="trend")l.sort((a,b)=>(dlWeek[b.id]||0)-(dlWeek[a.id]||0)||dlTotal(b)-dlTotal(a));
+ $("rh").textContent=(cat==="All"?"All assistants":cat==="__deals"?"Today’s Deals":CN[cat])+" · "+l.length+(l.length===1?" result":" results");
  $("grid").innerHTML=l.length?l.map(card).join(""):`<div class="empty">${apps.length?'No results. Try another search or category.<br><button class="ab" data-clear style="max-width:180px;margin:12px auto 0;display:block">Clear filters</button>':(isAdmin?"No apps yet. Tap “+ Upload app” at the top to add your first one.":"No apps have been added yet. Check back soon.")}</div>`;
  $("cn").textContent=inCart().length;
 }
 function setCat(c){cat=c;$("sCat").value=CATS.includes(c)?c:"All";document.querySelectorAll("#sub button").forEach(b=>b.classList.toggle("on",b.dataset.cat===c));render()}
 function openD(id){
  const a=apps.find(x=>x.id===id);if(!a)return;
- const sh=(a.shots||[]).filter(okImg).map((u,i)=>`<img src="${safe(u)}" data-shot="${i}" tabindex="0" role="button" alt="Screenshot ${i+1} of ${safe(a.name)}">`).join("");
+ const sh=(a.shots||[]).filter(okImg).map((u,i)=>`<img src="${safe(u)}" loading="lazy" data-shot="${i}" tabindex="0" role="button" alt="Screenshot ${i+1} of ${safe(a.name)}">`).join("");
  const date=a.created?new Date(a.created).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"—";
  const pdHead=`<div class="pd"><div><div class="big">${ico(a)}</div></div>
- <div><h2>${safe(a.name)}</h2>${a.verified?'<div class="vf2">✓ Verified by AI NOVA</div>':""}<div>${rate(a)||'<span class="note" style="padding:2px 8px">No ratings yet</span>'}</div><div class="pstats"><div><b>${num(a.rating)?num(a.rating).toFixed(1)+" ★":"New"}</b><span>${num(a.ratings)?fmtN(num(a.ratings))+" ratings":"No ratings"}</span></div><div><b>${dlTotal(a)>0?fmtN(dlTotal(a))+"+":"—"}</b><span>Downloads</span></div><div><b>${safe(a.platform||"—")}</b><span>Platform</span></div><div><b>${safe(a.size||a.version||"—")}</b><span>${a.size?"Size":"Version"}</span></div></div>${((a.tags||[]).length||(a.langs||[]).length)?`<div class="tgs">${(a.tags||[]).map(x=>`<button class="fc" data-ftag="${safe(x)}">#${safe(x)}</button>`).join("")}${(a.langs||[]).map(x=>`<button class="fc" data-flang="${safe(x)}">🌐 ${safe(x)}</button>`).join("")}</div>`:""}<hr><div class="pp">${priceHtml(a)}</div><dl class="info"><dt>Category</dt><dd>${safe(a.category)}</dd><dt>Platform</dt><dd>${safe(a.platform||"—")}</dd>${dlTotal(a)>0?`<dt>Downloads</dt><dd>${fmtN(dlTotal(a))}</dd>`:""}${(a.log&&a.log[0]&&num(a.log[0].ts))?`<dt>Updated</dt><dd>${safe(fdate(a.log[0].ts))}</dd>`:""}${a.dev?`<dt>Developer</dt><dd><button class="l" data-dev="${safe(a.dev)}">${safe(a.dev)}</button></dd>`:""}<dt>Version</dt><dd>${safe(a.version||"Not specified")}</dd><dt>Added</dt><dd>${safe(date)}</dd></dl><hr><b>About this app</b><p class="desc rm" id="dsc">${safe(a.desc||a.short)}</p>${(a.desc||"").length>260?'<button class="l" data-more="dsc">Read more</button>':""}${(a.perms||[]).length||a.age?`<div class="wn saf"><b>App safety</b><p class="desc">${a.age?`Age rating: <b>${safe(a.age)}</b><br>`:""}${(a.perms||[]).length?`Permissions it asks for: ${(a.perms||[]).map(x=>`<span class="fc">${safe(x)}</span>`).join(" ")}`:"Permissions: not listed by the developer."}</p><p class="note">Check these before you install. The store owner cannot guarantee that this list is complete.</p></div>`:""}${ytBlock(a)}${logBlock(a)}${a.news?`<div class="wn"><b>What’s new</b><p class="desc">${safe(a.news)}</p></div>`:""}${sh?`<div class="shots">${sh}</div>`:""}</div>`;
+ <div><h2>${safe(a.name)}</h2><div class="byl">${a.dev?`by <button class="l" data-dev="${safe(a.dev)}">${safe(a.dev)}</button>`:""} <span class="tag ${num(a.price)?"prem":"free"}">${num(a.price)?"Premium":"Free"}</span></div>${a.verified?'<div class="vf2">✓ Verified by AI NOVA</div>':""}<div>${rate(a)||'<span class="note" style="padding:2px 8px">No ratings yet</span>'}</div><div class="pstats"><div><b>${num(a.rating)?num(a.rating).toFixed(1)+" ★":"New"}</b><span>${num(a.ratings)?fmtN(num(a.ratings))+" ratings":"No ratings"}</span></div><div><b>${dlTotal(a)>0?fmtN(dlTotal(a))+"+":"—"}</b><span>Downloads</span></div><div><b>${safe(plats(a).join(" · ")||"—")}</b><span>Platforms</span></div><div><b>${safe(a.size||a.version||"—")}</b><span>${a.size?"Size":"Version"}</span></div></div>${((a.tags||[]).length||(a.langs||[]).length)?`<div class="tgs">${(a.tags||[]).map(x=>`<button class="fc" data-ftag="${safe(x)}">#${safe(x)}</button>`).join("")}${(a.langs||[]).map(x=>`<button class="fc" data-flang="${safe(x)}">🌐 ${safe(x)}</button>`).join("")}</div>`:""}<hr><div class="pp">${priceHtml(a)}</div><dl class="info"><dt>Category</dt><dd>${safe(a.category)}</dd><dt>Platforms</dt><dd>${safe(plats(a).join(", ")||"—")}</dd><dt>Type</dt><dd>${num(a.price)?"Premium (paid)":"Free"}</dd>${dlTotal(a)>0?`<dt>Downloads</dt><dd>${fmtN(dlTotal(a))}</dd>`:""}<dt>Last updated</dt><dd>${safe(fdate(num(a.updated)||num(a.log&&a.log[0]&&a.log[0].ts)||num(a.created))||"—")}</dd>${a.dev?`<dt>Developer</dt><dd><button class="l" data-dev="${safe(a.dev)}">${safe(a.dev)}</button></dd>`:""}<dt>Version</dt><dd>${safe(a.version||"Not specified")}</dd><dt>Added</dt><dd>${safe(date)}</dd></dl><hr><b>About this app</b><p class="desc rm" id="dsc">${safe(a.desc||a.short)}</p>${(a.desc||"").length>260?'<button class="l" data-more="dsc">Read more</button>':""}${(a.features||[]).length?`<div class="wn"><b>Features</b><ul class="feat">${a.features.map(x=>`<li>${safe(x)}</li>`).join("")}</ul></div>`:""}${(a.perms||[]).length||a.age?`<div class="wn saf"><b>App safety</b><p class="desc">${a.age?`Age rating: <b>${safe(a.age)}</b><br>`:""}${(a.perms||[]).length?`Permissions it asks for: ${(a.perms||[]).map(x=>`<span class="fc">${safe(x)}</span>`).join(" ")}`:"Permissions: not listed by the developer."}</p><p class="note">Check these before you install. The store owner cannot guarantee that this list is complete.</p></div>`:""}${ytBlock(a)}${logBlock(a)}${a.news?`<div class="wn"><b>What’s new</b><p class="desc">${safe(a.news)}</p></div>`:""}${sh?`<div class="shots">${sh}</div>`:""}</div>`;
  const paid=num(a.price)>0,tk=toks[a.id]||"",wa="https://wa.me/?text="+encodeURIComponent(a.name+" – "+location.href.split("#")[0]+"#"+tk);
- const main=paid?(okLink(a.link)?`<a class="b2" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Buy now</a>`:`<button class="b2" disabled>Link coming soon</button>`)+`<button class="b1" data-add="${safe(a.id)}">Add to cart</button>`:(okLink(a.link)?`<a class="b2" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Download</a>`:`<button class="b2" disabled>Link coming soon</button>`);
- $("db").innerHTML=pdHead+` <div class="buy"><div class="pp">${priceHtml(a)}</div><div style="color:#067D62">Instant download</div>
+ const main=paid?(window.paidMainBtn?paidMainBtn(a):""):(okLink(a.link)?`<a class="b2" data-track="${safe(a.id)}" href="${safe(a.link)}" target="_blank" rel="noopener noreferrer">Download</a>`:`<button class="b2" disabled>Link coming soon</button>`);
+ $("db").innerHTML=pdHead+` <div class="buy"><div class="pp">${priceHtml(a)}</div><div class="mt">${paid?"One-time purchase · download after payment is verified":"Free download"}</div>
  ${main}
  <div class="shr"><button class="b3 wb${wish.includes(a.id)?" on":""}" data-wish="${safe(a.id)}">${wish.includes(a.id)?"♥ Saved":"♡ Save for later"}</button><button class="b3" data-copy="${safe(a.id)}">Copy link</button><button class="b3" data-nshare="${safe(a.id)}" id="nsh" hidden>Share…</button><button class="b3" data-watch="${safe(a.id)}">${watch[a.id]!==undefined?"🔔 Following":"🔕 Notify me"}</button><button class="b3" data-cmp="${safe(a.id)}">${cmp.includes(a.id)?"✓ In compare":"⇄ Compare"}</button><a class="b3" href="${safe(wa)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><input class="lnk" id="lnk" readonly hidden aria-label="Link to this app"><button class="rep" data-rep="${safe(a.id)}">Report this app</button></div>
  ${isAdmin?`<button class="b3" data-edit="${safe(a.id)}">Edit listing</button>${(a.yt||a.ytc)?`<button class="dng" data-ytrm="${safe(a.id)}">🗑 Remove YouTube link(s)</button>`:""}<button class="dng" data-del="${safe(a.id)}">Delete</button>`:""}</div></div>
@@ -749,11 +742,11 @@ function openD(id){
 }
 
 
-function setMode(u){userMode=u;["rowR","fldDl","fldI","fldSh","fldF","fldV","noteA"].forEach(i=>$(i).hidden=u);["fldIu","fldSu","noteU"].forEach(i=>$(i).hidden=!u);$("sv").textContent=u?"Submit for approval":"Save app"}
+function setMode(u){userMode=u;["fldF","fldV","noteA"].forEach(i=>$(i).hidden=u);["fldIu","fldSu","noteU"].forEach(i=>$(i).hidden=!u);$("sv").textContent=u?"Submit for approval":"Save app"}
 function openMine(){const si=!!db&&!!uid&&canW!==false&&!meBlocked,dv=si&&devOk(),dn=si&&!myDev&&!isAdmin;
  $("subNew").hidden=!dv;$("devBtn").hidden=!dn;$("subNote").hidden=dv;
- $("subNote").textContent=meBlocked?"Your account has been blocked from submitting apps.":!si?"Please sign in to submit an app.":dn?"Pehle developer account banao. Uske baad store owner manzoor karega.":myDev&&myDev.status==="rejected"?"Your developer account was not approved. Contact the store owner.":"Your developer account is waiting for approval. Manzoor hote hi yahan “Add your AI” khul jayega.";
- paintMine();$("sm").classList.add("show")}
+ $("subNote").textContent=meBlocked?"Your account has been blocked from submitting apps.":!si?"Please sign in to submit an app.":dn?"Create a developer account first. The store owner will then approve it.":myDev&&myDev.status==="rejected"?"Your developer account was not approved. Contact the store owner.":"Your developer account is waiting for approval. “Add your AI” appears here once it is approved.";
+ paintMine();if(window.devExtra)devExtra(dv);$("sm").classList.add("show")}
 function paintMine(){const it=mySubs(),ids=Object.keys(it).sort((a,b)=>num(it[b].ts)-num(it[a].ts));
  $("sml").innerHTML=ids.length?ids.map(id=>{const x=it[id],live=x.live&&apps.some(a=>a.id===id);
   const st=x.del?"Removal requested":x.status==="rejected"?(live?"Update not approved (old version is live)":"Not approved"):x.status==="pending"?(live?"Update waiting for approval":"Waiting for approval"):live?"Live"+(x.version?" · v"+x.version:""):"Removed by the store";
@@ -762,33 +755,27 @@ function paintMine(){const it=mySubs(),ids=Object.keys(it).sort((a,b)=>num(it[b]
 function openSubForm(id){
  setMode(true);$("fDv").readOnly=true;subEditing=id||null;editing=null;const a=id?(mySubs()[id]||{}):{};
  $("ft").textContent=id?"Edit your AI":"Submit your AI";
- $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";$("fP").value=a.platform||"Android";$("fPr").value=num(a.price);$("fM").value=num(a.mrp)||"";
+ $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";setForm(a);
  $("fV").value=a.version||"";$("fNw").value=a.news||"";$("fYt").value=a.yt||"";$("fYc").value=a.ytc||"";$("fSz").value=a.size||"";$("fTg").value=(a.tags||[]).join(", ");$("fLg").value=(a.langs||[]).join(", ");$("fPm").value=(a.perms||[]).join(", ");$("fAg").value=a.age||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
- $("fIu").value=a.icon||"";$("fSu").value=(a.shots||[]).join("\n");
+ $("fIu").value=String(a.icon||"").startsWith("https://")?a.icon:"";$("fSu").value=(a.shots||[]).filter(x=>String(x).startsWith("https://")).join("\n");$("fI").value="";$("fSh").value="";pv($("ip"),a.icon?[a.icon]:[]);pv($("sp"),a.shots);
  $("fm").textContent="";$("fm").className="msg";$("sv").disabled=false;$("sm").classList.remove("show");$("am").classList.add("show")}
 async function saveSub(m,b){
  try{
   if(meBlocked)throw new Error("Your account has been blocked from submitting apps.");
   if(!db||!uid||canW===false)throw new Error("Please sign in first.");
-  const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");{const yv=$("fYt").value.trim();if(yv&&!ytInfo(yv))throw new Error("YouTube video link galat hai. https://youtu.be/… ya youtube.com/watch?v=… daalo.");const yc=$("fYc").value.trim();if(yc&&(ytInfo(yc)||{}).t!=="c")throw new Error("YouTube channel link galat hai. https://youtube.com/@naam daalo.")}
+  const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");{const yv=$("fYt").value.trim();if(yv&&!ytInfo(yv))throw new Error("That YouTube video link is not valid.");const yc=$("fYc").value.trim();if(yc&&(ytInfo(yc)||{}).t!=="c")throw new Error("That YouTube channel link is not valid.")}
+  const f=readForm(link);
   const icon=$("fIu").value.trim();if(icon&&!icon.startsWith("https://"))throw new Error("The icon link must start with https://");
   const shots=$("fSu").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,5);if(shots.some(x=>!x.startsWith("https://")))throw new Error("Screenshot links must start with https://");
   if(!devOk())throw new Error("Create a developer account first and wait for approval.");
   const mine=mySubs(),id=subEditing||("u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   if(!mine[id]&&Object.keys(mine).length>=10)throw new Error("You can add up to 10 apps.");
   const prev=mine[id]||{};
-  const item=Object.assign(cleanSub({name:$("fN").value,category:$("fC").value,platform:$("fP").value,price:$("fPr").value,mrp:$("fM").value,version:$("fV").value,news:$("fNw").value,yt:$("fYt").value,ytc:$("fYc").value,tags:$("fTg").value,langs:$("fLg").value,perms:$("fPm").value,age:$("fAg").value,size:$("fSz").value,short:$("fS").value,desc:$("fD").value,link,icon,shots,dev:(myDev&&myDev.name)||$("fDv").value}),{status:"pending",live:!!prev.live,ts:Date.now()});
+  const media=await devMedia(id,prev,icon,shots);
+  const item=Object.assign(cleanSub({name:$("fN").value,category:$("fC").value,platforms:f.platforms,features:$("fFt").value,price:f.price,version:$("fV").value,news:$("fNw").value,yt:$("fYt").value,ytc:$("fYc").value,tags:$("fTg").value,langs:$("fLg").value,perms:$("fPm").value,age:$("fAg").value,size:$("fSz").value,short:$("fS").value,desc:$("fD").value,link,icon:media.icon,shots:media.shots,dev:(myDev&&myDev.name)||$("fDv").value}),{media:media.stored,status:"pending",live:!!prev.live,ts:Date.now()});
   await db.doc("submissions/"+uid).set({items:Object.assign({},mine,{[id]:item})});
   m.className="msg ok";m.textContent="Submitted. It goes live after approval.";setTimeout(()=>{$("am").classList.remove("show");openMine()},700);
  }catch(err){m.textContent=(err&&err.message)||"Could not submit. Please try again.";b.disabled=false}
-}
-async function decideSub(u,id,ok){
- const doc=subDocs.find(r=>r.uid===u),it=doc&&doc.items?doc.items[id]:null;if(!it)return;
- if(!ok){await db.doc("submissions/"+u).update(it.del?{["items."+id+".del"]:false,["items."+id+".status"]:"approved"}:{["items."+id+".status"]:"rejected"});return}
- if(it.del){await db.collection("apps").doc(id).delete();const rest=Object.assign({},doc.items);delete rest[id];await db.doc("submissions/"+u).set({items:rest});return}
- const ref=db.collection("apps").doc(id),ex=await ref.get(),o=ex.exists?(ex.data()||{}):{};
- await ref.set(Object.assign(cleanSub(it),{emoji:"✦",featured:!!o.featured,verified:!!o.verified,rating:num(o.rating),ratings:Math.round(num(o.ratings)),downloads:Math.round(num(o.downloads)),ownerUid:u,created:o.created||Date.now()}));
- await db.doc("submissions/"+u).update({["items."+id+".status"]:"approved",["items."+id+".live"]:true});
 }
 async function blockUser(u,note){await db.doc("blocked/"+u).set({ts:Date.now(),note:cs(note||"",60)})}
 async function unblockUser(u){await db.doc("blocked/"+u).delete()}
@@ -869,7 +856,7 @@ function paintDash(){
  const topD=apps.slice().sort((a,b)=>dlTotal(b)-dlTotal(a)).slice(0,5).map(a=>[a.name,dlTotal(a)]);
  const topR=apps.filter(a=>num(a.rating)>0).sort((a,b)=>num(b.rating)-num(a.rating)).slice(0,5).map(a=>[a.name,num(a.rating)]);
  const cats=CATS.map(c=>[c,apps.filter(a=>a.category===c).length]).filter(x=>x[1]>0);
- const plats=["Android","Windows","iOS","Web"].map(c=>[c,apps.filter(a=>a.platform===c).length]).filter(x=>x[1]>0);
+ const byPlat=PLATS.map(c=>[c,apps.filter(a=>plats(a).includes(c)).length]).filter(x=>x[1]>0);
  const paidN=apps.filter(a=>num(a.price)>0).length;
  const newest=apps.slice().sort((a,b)=>num(b.created)-num(a.created)).slice(0,5).map(a=>`<div class="drow" style="grid-template-columns:1fr auto"><span class="nm">${safe(a.name)}</span><span>${safe(fdate(a.created))}</span></div>`).join("");
  $("dsb").innerHTML=`<div class="kpis">${tile(apps.length,"Apps live")}${tile(tot,"Total downloads")}${tile(dlUsers,"People who tapped Download")}${tile(rv,"Approved reviews")}${tile(pendingList().length+pendingSubs().length,"Waiting for approval")}${tile(pendingReports().length,"Open reports")}</div>
@@ -878,10 +865,10 @@ function paintDash(){
  <h3 class="dsec">Most downloaded</h3>${rows(topD)}
  <h3 class="dsec">Top rated</h3>${rows(topR,v=>v.toFixed(1)+"★")}
  <h3 class="dsec">By category</h3>${rows(cats)}
- <h3 class="dsec">By platform</h3>${rows(plats)}
+ <h3 class="dsec">By platform</h3>${rows(byPlat)}
  <h3 class="dsec">Newest apps</h3>${newest||'<p class="note">Nothing yet.</p>'}
  <h3 class="dsec">Blocked users</h3>${blockDocs.length?blockDocs.map(b=>`<div class="drow" style="grid-template-columns:1fr auto"><span class="nm">${safe(b.note||"User")} <span class="mt">${safe(String(b.uid).slice(0,6))}…</span></span><button class="b3" style="padding:6px 12px" data-unblk="${safe(b.uid)}">Unblock</button></div>`).join(""):'<p class="note">Nobody is blocked.</p>'}
- <h3 class="dsec">Visitors</h3><p class="note">Daily visitors, countries and devices are in Firebase Analytics. Numbers can take up to a day to appear; the Realtime view is faster.</p><a class="b2" style="margin-top:8px;display:block;text-align:center" href="https://console.firebase.google.com/project/ai-nova-store/analytics" target="_blank" rel="noopener noreferrer">Open visitor statistics</a>`}
+ <h3 class="dsec">Visitors</h3><p class="note">Daily visitors, countries and devices are in Firebase Analytics. Numbers can take up to a day to appear; the Realtime view is faster.</p><a class="b2" style="margin-top:8px;display:block;text-align:center" href="https://console.firebase.google.com/project/ai-nova-store/analytics" target="_blank" rel="noopener noreferrer">Open visitor statistics</a>`;if(window.adminExtra)adminExtra()}
 function paintQueue(){
  const l=pendingList(),sl=pendingSubs(),rl=pendingReports();
  const subHtml=sl.map(r=>`<div class="rvw"><b>${safe(r.name)}</b> <span class="mt">${safe(r.category)} · ${safe(r.platform)} · ${num(r.price)?"₹"+num(r.price):"Free"}</span>${r.live&&!r.del?`<div class="note" style="margin-top:6px">⬆ UPDATE: v${safe(r.version||"?")} — ${safe(r.news||"")}</div>`:""}${r.del?'<div class="note" style="margin-top:6px">The developer asked to remove this app.</div>':`<p class="desc" style="margin:4px 0 0">${safe(r.short)}</p>${r.link?`<div class="mt" style="word-break:break-all">${safe(r.link)}</div>`:""}`}<div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="1">${r.del?"Remove app":"Approve"}</button><button class="b3" style="flex:1" data-sa="${safe(r.id)}" data-su="${safe(r.uid)}" data-ok="0">${r.del?"Keep":"Reject"}</button></div><button class="blk" data-blk="${safe(r.uid)}" data-bn="${safe(r.dev||r.name)}">Block this user</button></div>`).join("");
@@ -889,7 +876,7 @@ function paintQueue(){
  const repHtml=rl.map(r=>`<div class="rvw"><b>${safe(r.app||"App")}</b> <span class="mt">${r.n>1?r.n+" reports":"1 report"}</span><div>${safe(r.reason)}</div>${r.note?`<p class="desc" style="margin:4px 0 0">${safe(r.note)}</p>`:""}<div style="display:flex;gap:8px;margin-top:8px"><button class="b3" style="flex:1" data-rpu="${safe(r.uid)}" data-rpa="${safe(r.id)}" data-rpok="1">Remove app</button><button class="b1" style="flex:1" data-rpu="${safe(r.uid)}" data-rpa="${safe(r.id)}" data-rpok="0">Dismiss</button></div></div>`).join("");
  const sec=(h,x)=>x?`<h3 style="margin:14px 0 0;font-size:17px">${h}</h3>${x}`:"";
  const devHtml=pendingDevs().map(d=>`<div class="rvw"><b>${safe(d.name)}</b> <span class="mt">${safe(fdate(d.ts))}</span>${d.link?`<div class="mt" style="word-break:break-all">${safe(d.link)}</div>`:""}<div class="mt">ID: ${safe(String(d.uid).slice(0,8))}…</div><div style="display:flex;gap:8px;margin-top:8px"><button class="b1" style="flex:1" data-dvu="${safe(d.uid)}" data-dvok="1">Approve</button><button class="b3" style="flex:1" data-dvu="${safe(d.uid)}" data-dvok="0">Reject</button></div></div>`).join("");
- const fbHtml=pendingFb().map(d=>`<div class="rvw"><span class="mt">${safe(fdate(d.ts))} · ID ${safe(String(d.uid).slice(0,8))}…</span><p class="desc" style="margin:4px 0 0">${safe(d.text)}</p><button class="b3" style="margin-top:8px" data-fbdone="${safe(d.uid)}">Done (hatao)</button></div>`).join("");
+ const fbHtml=pendingFb().map(d=>`<div class="rvw"><span class="mt">${safe(fdate(d.ts))} · ID ${safe(String(d.uid).slice(0,8))}…</span><p class="desc" style="margin:4px 0 0">${safe(d.text)}</p><button class="b3" style="margin-top:8px" data-fbdone="${safe(d.uid)}">Done</button></div>`).join("");
  $("rq").innerHTML=(fbHtml||devHtml||subHtml||revHtml||repHtml)?sec("Feedback",fbHtml)+sec("Developer accounts",devHtml)+sec("Reports",repHtml)+sec("New AI apps",subHtml)+sec("Reviews",revHtml):'<p class="empty">Nothing is waiting for approval.</p>';
 }
 function refreshRv(){$("rvn").textContent=pendingList().length+pendingSubs().length+pendingReports().length+pendingDevs().length+pendingFb().length;if($("sm").classList.contains("show"))paintMine();if(currentId&&$("dm").classList.contains("show"))paintRv();if($("rm").classList.contains("show"))paintQueue();if($("ds").classList.contains("show"))paintDash()}
@@ -917,7 +904,7 @@ document.addEventListener("click",async e=>{
  if(t.closest("[data-lbnext]")){lbStep(1);return}
  const hdt=t.closest("[data-hero]");if(hdt){heroGo(+hdt.dataset.hero);startHeroTimer();return}
  if(t.closest("[data-fw]")){fSaved=!fSaved;return render()}
- const wb=t.closest("[data-wish]");if(wb){const id=wb.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):wish.concat(id);try{localStorage.setItem("nova_wish",JSON.stringify(wish))}catch(err){}render();document.querySelectorAll("[data-wish]").forEach(paintWish);return}
+ const wb=t.closest("[data-wish]");if(wb){const id=wb.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):wish.concat(id);try{localStorage.setItem("nova_wish",JSON.stringify(wish))}catch(err){}if(window.syncWish)syncWish();render();document.querySelectorAll("[data-wish]").forEach(paintWish);return}
  const inf=t.closest("[data-info]");if(inf){e.preventDefault();openInfo(inf.dataset.info);return}
  const ins=t.closest("[data-install]");if(ins){e.preventDefault();if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else{const o=ins.textContent;ins.textContent="Chrome menu ⋮ → Add to Home screen";setTimeout(()=>{ins.textContent=o},5000)}return}
  if(t.closest("[data-rep]")){return openReport()}
@@ -952,12 +939,13 @@ document.addEventListener("click",async e=>{
  {const dv=t.closest("[data-dvu]");if(dv&&isAdmin){const ok=dv.dataset.dvok==="1";try{await db.doc("developers/"+dv.dataset.dvu).update({status:ok?"approved":"rejected",done:Date.now()})}catch(err){dv.textContent="Failed"}return}}
  if(t.closest("#dvS")){const m=$("dvM");m.className="msg";const n=$("dvN").value.replace(/[<>]/g,"").trim().slice(0,40),l=$("dvL").value.trim();
   if(!db||!uid||canW===false||meBlocked){m.textContent="Please sign in first.";return}
-  if(n.length<2){m.textContent="Developer name likho (kam se kam 2 akshar).";return}
-  if(l&&!/^https:\/\/\S+$/.test(l)){m.textContent="Link https:// se shuru hona chahiye.";return}
-  if(!$("dvA").checked){m.textContent="Tick karna zaroori hai.";return}
-  try{await db.doc("developers/"+uid).set({name:n,link:l,agreed:true,status:"pending",ts:Date.now()});m.className="msg ok";m.textContent="Done. Store owner ke manzoor karne ka intezaar karo.";setTimeout(()=>{$("dvm").classList.remove("show");openMine()},1200)}catch(err){m.textContent="Could not save. Please try again."}return}
+  if(n.length<2){m.textContent="Type a developer name (at least 2 characters).";return}
+  if(l&&!/^https:\/\/\S+$/.test(l)){m.textContent="The link must start with https://";return}
+  if(!$("dvA").checked){m.textContent="Please tick the box.";return}
+  try{await db.doc("developers/"+uid).set({name:n,link:l,agreed:true,status:"pending",ts:Date.now()});m.className="msg ok";m.textContent="Done. Please wait for the store owner to approve.";setTimeout(()=>{$("dvm").classList.remove("show");openMine()},1200)}catch(err){m.textContent="Could not save. Please try again."}return}
  {const ac=t.closest("[data-acc]");if(ac){const k=ac.dataset.acc;$("acc").classList.remove("show");
   if(k==="signin")$("authBtn").click();
+   else if(k==="account")openAccount();
   else if(k==="saved"){fSaved=true;render();$("res").scrollIntoView({behavior:"smooth"})}
   else if(k==="dev")openMine();
   else if(k==="reports")$("myRepLink").click();
@@ -971,24 +959,24 @@ document.addEventListener("click",async e=>{
  {const fd=t.closest("[data-fbdone]");if(fd&&isAdmin){try{await db.doc("feedback/"+fd.dataset.fbdone).delete()}catch(err){fd.textContent="Failed"}return}}
  if(t.closest("#fbS")){const m=$("fbM");m.className="msg";const x=$("fbT").value.replace(/[<>]/g,"").trim().slice(0,500);
   if(!db||!uid||canW===false||meBlocked){m.textContent="Please sign in first.";return}
-  if(x.length<3){m.textContent="Kuch likho (kam se kam 3 akshar).";return}
-  try{await db.doc("feedback/"+uid).set({text:x,ts:Date.now()});m.className="msg ok";m.textContent="Thank you! Message bhej diya.";$("fbT").value="";setTimeout(()=>$("fbm").classList.remove("show"),1200)}catch(err){m.textContent="Could not send. Please try again."}return}
+  if(x.length<3){m.textContent="Write a message (at least 3 characters).";return}
+  try{await db.doc("feedback/"+uid).set({text:x,ts:Date.now()});m.className="msg ok";m.textContent="Thank you! Your message was sent.";$("fbT").value="";setTimeout(()=>$("fbm").classList.remove("show"),1200)}catch(err){m.textContent="Could not send. Please try again."}return}
  if(t.closest("#micBtn")){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const r=new SR();r.lang=lang==="hi"?"hi-IN":"en-IN";r.interimResults=false;r.maxAlternatives=1;const b=$("micBtn");b.textContent="🔴";
   r.onresult=ev=>{const v=((ev.results[0]||[])[0]||{}).transcript||"";if(v){$("q").value=v.slice(0,80);query=$("q").value.trim();saveQ(query);render();$("res").scrollIntoView({behavior:"smooth"})}};
   r.onend=()=>{b.textContent="🎤"};r.onerror=()=>{b.textContent="🎤"};try{r.start()}catch(err){b.textContent="🎤"}return}
- {const su=t.closest("[data-supd]");if(su){const it=mySubs()[su.dataset.supd];if(!it)return;updId=su.dataset.supd;$("upH").textContent="Post an update — "+(it.name||"");$("upV").value="";$("upN").value="";$("upL").value="";$("upS").value=it.size||"";$("upY").value="";$("upV").placeholder="Abhi: "+(it.version||"—");$("upM").textContent="";$("sm").classList.remove("show");$("upm").classList.add("show");return}}
+ {const su=t.closest("[data-supd]");if(su){const it=mySubs()[su.dataset.supd];if(!it)return;updId=su.dataset.supd;$("upH").textContent="Post an update — "+(it.name||"");$("upV").value="";$("upN").value="";$("upL").value="";$("upS").value=it.size||"";$("upY").value="";$("upV").placeholder="Current: "+(it.version||"—");$("upM").textContent="";$("sm").classList.remove("show");$("upm").classList.add("show");return}}
  if(t.closest("#upG")){const m=$("upM");m.className="msg";const b=$("upG");
-  try{if(!db||!uid||canW===false||meBlocked)throw new Error("Please sign in first.");if(!devOk())throw new Error("Developer account approved hona chahiye.");
-   const prev=mySubs()[updId];if(!prev)throw new Error("App nahi mila.");
+  try{if(!db||!uid||canW===false||meBlocked)throw new Error("Please sign in first.");if(!devOk())throw new Error("Your developer account must be approved.");
+   const prev=mySubs()[updId];if(!prev)throw new Error("App not found.");
    const v=cs($("upV").value,20).trim(),n=cs($("upN").value.replace(/[<>]/g,""),200).trim(),l=$("upL").value.trim(),sz=cs($("upS").value,12).trim(),yt=$("upY").value.trim();
-   if(!v)throw new Error("Naya version likho.");if(n.length<3)throw new Error("Likho ki kya naya hai.");if(v===prev.version)throw new Error("Ye version pehle se hai. Naya version likho.");
-   if(l&&!okLink(l))throw new Error("Link https:// se shuru hona chahiye.");if(yt&&!ytInfo(yt))throw new Error("YouTube link galat hai.");
+   if(!v)throw new Error("Enter the new version.");if(n.length<3)throw new Error("Describe what is new.");if(v===prev.version)throw new Error("That version already exists. Enter a new one.");
+   if(l&&!okLink(l))throw new Error("The link must start with https://");if(yt&&!ytInfo(yt))throw new Error("That YouTube link is not valid.");
    b.disabled=true;m.textContent="Sending…";
    const item=Object.assign({},prev,{version:v,news:n,size:sz||prev.size||"",link:l||prev.link||"",yt:yt||prev.yt||"",log:[{v,n,ts:Date.now()}].concat(Array.isArray(prev.log)?prev.log:[]).slice(0,10),status:"pending",ts:Date.now()});
    await db.doc("submissions/"+uid).update({["items."+updId]:item});
-   m.className="msg ok";m.textContent="Sent. Approval ke baad update live hoga.";setTimeout(()=>{$("upm").classList.remove("show");b.disabled=false;openMine()},1100)
+   m.className="msg ok";m.textContent="Sent. The update goes live after approval.";setTimeout(()=>{$("upm").classList.remove("show");b.disabled=false;openMine()},1100)
   }catch(err){m.textContent=(err&&err.message)||"Could not send. Try again.";b.disabled=false}return}
- {const yr=t.closest("[data-ytrm]");if(yr&&isAdmin){const id=yr.dataset.ytrm,a=apps.find(x=>x.id===id);if(!a)return;if(!confirm("Is app ke YouTube link(s) hata dein?"))return;
+ {const yr=t.closest("[data-ytrm]");if(yr&&isAdmin){const id=yr.dataset.ytrm,a=apps.find(x=>x.id===id);if(!a)return;if(!confirm("Remove the YouTube link(s) from this assistant?"))return;
   try{await db.collection("apps").doc(id).update({yt:"",ytc:""});a.yt="";a.ytc="";
    if(a.ownerUid){try{await db.doc("submissions/"+a.ownerUid).update({["items."+id+".yt"]:"",["items."+id+".ytc"]:""})}catch(err){}}
    openD(id)}catch(err){yr.textContent="Could not remove. Try again."}return}}
@@ -1045,12 +1033,13 @@ $("yr").textContent=new Date().getFullYear();
 /* admin */
 const pv=(el,u)=>{el.textContent="";(u||[]).filter(okImg).forEach(x=>{const i=document.createElement("img");i.src=x;i.alt="";el.appendChild(i)})};
 function openForm(id){
- setMode(false);$("fDv").readOnly=false;subEditing=null;editing=id?apps.find(x=>x.id===id):null;const a=editing||{};
+ setMode(false);$("fDv").readOnly=false;subEditing=null;editing=id?rawApps.find(x=>x.id===id):null;const a=editing||{};
  $("ft").textContent=editing?"Edit listing":"Upload an app";
- $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";$("fP").value=a.platform||"Android";$("fPr").value=num(a.price);$("fM").value=num(a.mrp)||"";
- $("fR").value=num(a.rating)||"";$("fRc").value=num(a.ratings)||"";$("fV").value=a.version||"";$("fNw").value=a.news||"";$("fYt").value=a.yt||"";$("fYc").value=a.ytc||"";$("fSz").value=a.size||"";$("fTg").value=(a.tags||[]).join(", ");$("fLg").value=(a.langs||[]).join(", ");$("fPa").value=toLoc(a.publishAt);$("fPm").value=(a.perms||[]).join(", ");$("fAg").value=a.age||"";$("fDl").value=num(a.downloads)||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
+ $("fN").value=a.name||"";$("fC").value=a.category||"AI Assistant";setForm(a);
+  $("fR").value=num(a.rating)||"";$("fRc").value=num(a.ratings)||"";$("fV").value=a.version||"";$("fNw").value=a.news||"";$("fYt").value=a.yt||"";$("fYc").value=a.ytc||"";$("fSz").value=a.size||"";$("fTg").value=(a.tags||[]).join(", ");$("fLg").value=(a.langs||[]).join(", ");$("fPa").value=toLoc(a.publishAt);$("fPm").value=(a.perms||[]).join(", ");$("fAg").value=a.age||"";$("fDl").value=num(a.downloads)||"";$("fDv").value=a.dev||"";$("fS").value=a.short||"";$("fD").value=a.desc||"";$("fL").value=a.link||"";
  $("fF").checked=!!a.featured;$("fVf").checked=!!a.verified;$("fI").value="";$("fSh").value="";pv($("ip"),a.icon?[a.icon]:[]);pv($("sp"),a.shots);
  $("fm").textContent="";$("fm").className="msg";$("sv").disabled=false;$("am").classList.add("show");
+  if(editing&&num(editing.price))loadPrivateLink(editing.id);
 }
 $("adminOpen").onclick=()=>openForm(null);
 async function up(f){if(!f.type.startsWith("image/"))throw new Error("Only image files are allowed.");if(f.size>8*1024*1024)throw new Error("“"+f.name+"” is too large. Maximum is 8 MB.");return(await assets.upload(f)).url}
@@ -1063,9 +1052,9 @@ $("af").addEventListener("submit",async e=>{
   if((iF||sF.length)&&!assets)throw new Error("Image upload is not available in this view.");
   if(iF)ic=await up(iF);if(sF.length){sh=[];for(const f of sF)sh.push(await up(f))}
   const link=$("fL").value.trim();if(link&&!okLink(link))throw new Error("The link must start with https://");{const yv=$("fYt").value.trim();if(yv&&!ytInfo(yv))throw new Error("YouTube video link galat hai. https://youtu.be/… ya youtube.com/watch?v=… daalo.");const yc=$("fYc").value.trim();if(yc&&(ytInfo(yc)||{}).t!=="c")throw new Error("YouTube channel link galat hai. https://youtube.com/@naam daalo.")}
-  const r=Math.min(5,num($("fR").value));
-  const data={name:$("fN").value.trim(),category:$("fC").value,platform:$("fP").value,price:0,mrp:0,rating:r,ratings:Math.round(num($("fRc").value)),downloads:Math.round(num($("fDl").value)),dev:$("fDv").value.trim(),ownerUid:o.ownerUid||"",version:$("fV").value.trim(),news:$("fNw").value.trim().slice(0,200),yt:$("fYt").value.trim().slice(0,300),ytc:$("fYc").value.trim().slice(0,300),log:(editing&&$("fV").value.trim()&&$("fV").value.trim()!==o.version?[{v:$("fV").value.trim().slice(0,20),n:$("fNw").value.trim().slice(0,200),ts:Date.now()}]:[]).concat(Array.isArray(o.log)?o.log:[]).slice(0,10),publishAt:$("fPa").value?(new Date($("fPa").value).getTime()||0):0,tags:lst($("fTg").value),langs:lst($("fLg").value),perms:lst($("fPm").value),age:$("fAg").value,size:$("fSz").value.trim().slice(0,12),short:$("fS").value.trim(),desc:$("fD").value.trim(),link,icon:ic,emoji:o.emoji||"✦",shots:sh,featured:$("fF").checked,verified:$("fVf").checked,created:o.created||Date.now()};
-  await(editing?db.collection("apps").doc(editing.id):db.collection("apps").doc()).set(data);
+  const f=readForm(link);
+  const data={name:$("fN").value.trim(),category:$("fC").value,platform:f.platforms[0],platforms:f.platforms,features:features($("fFt").value),price:f.price,mrp:0,rating:num(o.rating),ratings:Math.round(num(o.ratings)),downloads:Math.round(num(o.downloads)),updated:Date.now(),dev:$("fDv").value.trim(),ownerUid:o.ownerUid||"",version:$("fV").value.trim(),news:$("fNw").value.trim().slice(0,200),yt:$("fYt").value.trim().slice(0,300),ytc:$("fYc").value.trim().slice(0,300),log:(editing&&$("fV").value.trim()&&$("fV").value.trim()!==o.version?[{v:$("fV").value.trim().slice(0,20),n:$("fNw").value.trim().slice(0,200),ts:Date.now()}]:[]).concat(Array.isArray(o.log)?o.log:[]).slice(0,10),publishAt:$("fPa").value?(new Date($("fPa").value).getTime()||0):0,tags:lst($("fTg").value),langs:lst($("fLg").value),perms:lst($("fPm").value),age:$("fAg").value,size:$("fSz").value.trim().slice(0,12),short:$("fS").value.trim(),desc:$("fD").value.trim(),link:f.price?"":link,icon:ic,emoji:o.emoji||"✦",shots:sh,featured:$("fF").checked,verified:$("fVf").checked,created:o.created||Date.now()};
+  await saveListing(editing?editing.id:null,data,link);
   m.className="msg ok";m.textContent="Saved.";setTimeout(()=>$("am").classList.remove("show"),500);
  }catch(err){m.textContent=(err&&err.message)||"Could not save. Please try again.";b.disabled=false}
 });
@@ -1114,13 +1103,13 @@ function openInfo(k){
  const T=hi?{
   about:["हमारे बारे में",`<p>AI NOVA STORE एक स्वतंत्र स्टोर है जहाँ आप Android, Windows, iOS और वेब के लिए AI असिस्टेंट खोज और डाउनलोड कर सकते हैं। हर ऐप स्टोर मालिक या किसी डेवलपर ने जोड़ा है, और लाइव होने से पहले स्टोर मालिक उसे मंज़ूर करता है।</p><p>इस्माइल शाह (IsmailGPT X) द्वारा बनाया गया।</p>`],
   contact:["संपर्क",(cl.length?`<ul>${cl.join("")}</ul>`:`<p>संपर्क की जानकारी जल्द जोड़ी जाएगी।</p>`)+`<p>किसी ऐप में गड़बड़ दिखे तो ऐप खोलकर “इस ऐप की रिपोर्ट करें” दबाएँ।</p>`],
-  terms:["शर्तें",`<ul><li>AI NOVA STORE स्वतंत्र डेवलपरों के बनाए ऐप दिखाता है। हम Google, Apple या Microsoft नहीं हैं और उनसे जुड़े नहीं हैं।</li><li>ऐप डेवलपर के अपने लिंक से डाउनलोड या खरीदे जाते हैं। इंस्टॉल करने या पैसे देने से पहले डेवलपर, अनुमतियाँ और कीमत जाँच लें। भुगतान आपके और डेवलपर के बीच होता है; स्टोर आपका पैसा नहीं रखता।</li><li>स्टोर मालिक ऐप और रिव्यू दिखने से पहले जाँचता है, लेकिन यह गारंटी नहीं दे सकता कि हर ऐप सुरक्षित है या बताए अनुसार चलेगा। कुछ भी शक हो तो “इस ऐप की रिपोर्ट करें” दबाएँ।</li><li>डेवलपर सिर्फ़ वही ऐप और तस्वीरें डालें जिन्हें साझा करने का उन्हें हक़ है। कॉपी किए हुए, हानिकारक या गुमराह करने वाले ऐप हटा दिए जाएँगे।</li><li>रिव्यू ईमानदार और सम्मानजनक होने चाहिए। नियम तोड़ने पर स्टोर मालिक रिव्यू या ऐप हटा सकता है और खाता रोक सकता है।</li><li>ये शर्तें बदल सकती हैं। स्टोर इस्तेमाल करने का मतलब है आप मौजूदा शर्तें मानते हैं।</li></ul>`],
-  privacy:["प्राइवेसी",`<ul><li>आप Google या ईमेल से साइन इन करते हैं। आपका ईमेल सिर्फ़ साइन-इन के लिए है और किसी और यूज़र को नहीं दिखता। हम आपका फ़ोन नंबर या लोकेशन नहीं लेते।</li><li>रिव्यू या ऐप पर आप जो नाम लिखते हैं वह सबको दिखता है। बाकी सब दूसरों से छिपा रहता है।</li><li>आपका भेजा ऐप मंज़ूरी तक निजी रहता है (सिर्फ़ आप और स्टोर मालिक)।</li><li>अपना ऐप सिर्फ़ आप बदल या हटवा सकते हैं। दूसरे यूज़र नहीं।</li><li>रिव्यू मंज़ूरी के बाद दिखते हैं। डाउनलोड गिनती सिर्फ़ संख्या है, कौन-कौन यह नहीं।</li><li>विशलिस्ट (सेव किए ऐप) सिर्फ़ आपके फ़ोन में रहती है।</li><li>हम Google Analytics (Firebase के ज़रिये) से गिनते हैं कि कितने लोग आए और कौन-से ऐप खुले। इसमें आपका नाम या ईमेल नहीं होता। आप इसे नीचे बंद कर सकते हैं।</li><li>असुरक्षित या गुमराह करने वाली चीज़ें स्टोर मालिक हटा सकता है।</li></ul><p><button class="b3" data-ga style="width:auto;padding:8px 14px">${localStorage.getItem("nova_noga")==='1'?"एनालिटिक्स चालू करें":"एनालिटिक्स बंद करें"}</button></p>`]
+  terms:["शर्तें",`<ul><li>AI NOVA STORE स्वतंत्र डेवलपरों के बनाए ऐप दिखाता है। हम Google, Apple या Microsoft नहीं हैं और उनसे जुड़े नहीं हैं।</li><li>फ्री ऐप डेवलपर के अपने लिंक से डाउनलोड होते हैं। पेड ऐप स्टोर के पेमेंट प्रोवाइडर से खरीदे जाते हैं और भुगतान की जाँच के बाद ही डाउनलोड लिंक दिखता है। इंस्टॉल करने या पैसे देने से पहले डेवलपर, अनुमतियाँ और कीमत जाँच लें। रिफंड के लिए स्टोर मालिक से संपर्क करें।</li><li>स्टोर मालिक ऐप और रिव्यू दिखने से पहले जाँचता है, लेकिन यह गारंटी नहीं दे सकता कि हर ऐप सुरक्षित है या बताए अनुसार चलेगा। कुछ भी शक हो तो “इस ऐप की रिपोर्ट करें” दबाएँ।</li><li>डेवलपर सिर्फ़ वही ऐप और तस्वीरें डालें जिन्हें साझा करने का उन्हें हक़ है। कॉपी किए हुए, हानिकारक या गुमराह करने वाले ऐप हटा दिए जाएँगे।</li><li>रिव्यू ईमानदार और सम्मानजनक होने चाहिए। नियम तोड़ने पर स्टोर मालिक रिव्यू या ऐप हटा सकता है और खाता रोक सकता है।</li><li>ये शर्तें बदल सकती हैं। स्टोर इस्तेमाल करने का मतलब है आप मौजूदा शर्तें मानते हैं।</li></ul>`],
+  privacy:["प्राइवेसी",`<ul><li>आप Google या ईमेल से साइन इन करते हैं। आपका ईमेल सिर्फ़ साइन-इन के लिए है और किसी और यूज़र को नहीं दिखता। हम आपका फ़ोन नंबर या लोकेशन नहीं लेते।</li><li>रिव्यू या ऐप पर आप जो नाम लिखते हैं वह सबको दिखता है। बाकी सब दूसरों से छिपा रहता है।</li><li>आपका भेजा ऐप मंज़ूरी तक निजी रहता है (सिर्फ़ आप और स्टोर मालिक)।</li><li>अपना ऐप सिर्फ़ आप बदल या हटवा सकते हैं। दूसरे यूज़र नहीं।</li><li>रिव्यू मंज़ूरी के बाद दिखते हैं। डाउनलोड गिनती सिर्फ़ संख्या है, कौन-कौन यह नहीं।</li><li>साइन इन करने पर आपकी प्रोफ़ाइल (नाम, ईमेल), विशलिस्ट और खरीद आपके खाते में सेव होती है। इसे सिर्फ़ आप और स्टोर मालिक देख सकते हैं। कार्ड/UPI की जानकारी पेमेंट प्रोवाइडर के पास रहती है, स्टोर के पास नहीं।</li><li>हम Google Analytics (Firebase के ज़रिये) से गिनते हैं कि कितने लोग आए और कौन-से ऐप खुले। इसमें आपका नाम या ईमेल नहीं होता। आप इसे नीचे बंद कर सकते हैं।</li><li>असुरक्षित या गुमराह करने वाली चीज़ें स्टोर मालिक हटा सकता है।</li></ul><p><button class="b3" data-ga style="width:auto;padding:8px 14px">${localStorage.getItem("nova_noga")==='1'?"एनालिटिक्स चालू करें":"एनालिटिक्स बंद करें"}</button></p>`]
  }:{
   about:["About",`<p>AI NOVA STORE is an independent store where you can discover and download AI assistants for Android, Windows, iOS and the web. Every app is added by the store owner or by a developer, and the store owner approves it before it goes live.</p><p>Created by Ismail Shah (IsmailGPT X).</p>`],
   contact:["Contact",(cl.length?`<ul>${cl.join("")}</ul>`:`<p>Contact details will be added soon.</p>`)+`<p>If an app looks wrong, open it and tap “Report this app”.</p>`],
-  terms:["Terms",`<ul><li>AI NOVA STORE lists apps made by independent developers. We are not Google, Apple or Microsoft, and we are not connected to them.</li><li>Apps are downloaded or bought from the developer’s own link. Check the developer, permissions and price before you install or pay. Payments are between you and the developer; the store does not hold your money.</li><li>The store owner reviews apps and reviews before they appear, but cannot guarantee that every app is safe or works as described. If something looks suspicious, tap “Report this app”.</li><li>Developers must only upload apps and images they have the right to share. Copied, harmful or misleading apps are removed.</li><li>Reviews must be honest and respectful. The store owner may remove reviews or apps and block accounts that break these rules.</li><li>These terms may change. By using the store you agree to the current terms.</li></ul>`],
-  privacy:["Privacy",`<ul><li>You sign in with Google or email. Your email is only used for sign-in and is never shown to other users. We do not collect your phone number or location.</li><li>The name you type on a review or app is public. Everything else stays hidden from other users.</li><li>An app you submit is private (you and the store owner only) until the owner approves it.</li><li>Only you can edit or ask to remove your own app. Other users cannot change it.</li><li>Reviews are shown only after approval. Download counts show a number only, never who downloaded.</li><li>Your wishlist (saved apps) stays on your own phone.</li><li>We use Google Analytics (through Firebase) to count visits and which apps are opened. It does not include your name or email. You can turn it off below.</li><li>The store owner can remove anything unsafe or misleading.</li></ul><p><button class="b3" data-ga style="width:auto;padding:8px 14px">${localStorage.getItem("nova_noga")==='1'?"Turn analytics on":"Turn analytics off"}</button></p>`]
+  terms:["Terms",`<ul><li>AI NOVA STORE lists apps made by independent developers. We are not Google, Apple or Microsoft, and we are not connected to them.</li><li>Free assistants are downloaded from the developer’s own link. Paid assistants are bought through the store’s payment provider, and the download link is shown only after the payment is verified. Check the developer, permissions and price before you install or pay. For refunds, contact the store owner.</li><li>The store owner reviews apps and reviews before they appear, but cannot guarantee that every app is safe or works as described. If something looks suspicious, tap “Report this app”.</li><li>Developers must only upload apps and images they have the right to share. Copied, harmful or misleading apps are removed.</li><li>Reviews must be honest and respectful. The store owner may remove reviews or apps and block accounts that break these rules.</li><li>These terms may change. By using the store you agree to the current terms.</li></ul>`],
+  privacy:["Privacy",`<ul><li>You sign in with Google or email. Your email is only used for sign-in and is never shown to other users. We do not collect your phone number or location.</li><li>The name you type on a review or app is public. Everything else stays hidden from other users.</li><li>An app you submit is private (you and the store owner only) until the owner approves it.</li><li>Only you can edit or ask to remove your own app. Other users cannot change it.</li><li>Reviews are shown only after approval. Download counts show a number only, never who downloaded.</li><li>When you sign in, your profile (name, email), wishlist and purchases are saved to your account. Only you and the store owner can see them. Card and UPI details are handled by the payment provider, not by this store.</li><li>We use Google Analytics (through Firebase) to count visits and which apps are opened. It does not include your name or email. You can turn it off below.</li><li>The store owner can remove anything unsafe or misleading.</li></ul><p><button class="b3" data-ga style="width:auto;padding:8px 14px">${localStorage.getItem("nova_noga")==='1'?"Turn analytics on":"Turn analytics off"}</button></p>`]
  };
  $("inb").innerHTML=["about","contact","terms","privacy"].map(x=>`<section class="info-s" data-sec="${x}"><h3>${T[x][0]}</h3>${T[x][1]}</section>`).join("");
  $("in").classList.add("show");
@@ -1139,9 +1128,9 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
  db={doc:p=>wr(fs.doc(p)),collection:p=>({doc:id=>wr(id?fs.collection(p).doc(id):fs.collection(p).doc())})};
  assets={upload:async f=>({url:await shrink(f)})};
  const tm=setTimeout(()=>{if(!loaded){loaded=true;render()}},10000);
- fs.collection("apps").orderBy("created","desc").onSnapshot(s=>{clearTimeout(tm);loaded=true;rawApps=s.docs.map(x=>Object.assign({},x.data(),{id:x.id,price:0,mrp:0}));applySched();render();if(!routed)routed=route()},()=>{clearTimeout(tm);loaded=true;rawApps=[];apps=[];render()});
- fs.collection("approved").onSnapshot(s=>{approved={};s.docs.forEach(x=>{approved[x.id]=(x.data()||{}).list||[]});refreshRv()},()=>{});
- fs.collection("dl").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myDl[k]=1})});dlMap=m;dlUsers=s.size;{const dd={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{const t=num(ap[k]);if(t){const d=new Date(t).toISOString().slice(0,10);dd[d]=(dd[d]||0)+1}})});dlDays=dd}render();if($("ds").classList.contains("show"))paintDash()},()=>{});
+ fs.collection("apps").orderBy("created","desc").onSnapshot(s=>{clearTimeout(tm);loaded=true;rawApps=s.docs.map(x=>{const d=x.data()||{};return Object.assign({},d,{id:x.id,price:asPrice(d.price),mrp:0})});applySched();render();if(!routed)routed=route()},()=>{clearTimeout(tm);loaded=true;rawApps=[];apps=[];render()});
+ fs.collection("approved").onSnapshot(s=>{approved={};s.docs.forEach(x=>{approved[x.id]=(x.data()||{}).list||[]});applySched();render();refreshRv()},()=>{});
+ fs.collection("dl").onSnapshot(s=>{const m={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{m[k]=(m[k]||0)+1;if(x.id===uid)myDl[k]=1})});dlMap=m;dlUsers=s.size;{const w={},cut=Date.now()-7*86400000;s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{if(num(ap[k])>cut)w[k]=(w[k]||0)+1})});dlWeek=w}{const dd={};s.docs.forEach(x=>{const ap=(x.data()||{}).apps||{};Object.keys(ap).forEach(k=>{const t=num(ap[k]);if(t){const d=new Date(t).toISOString().slice(0,10);dd[d]=(dd[d]||0)+1}})});dlDays=dd}render();if($("ds").classList.contains("show"))paintDash()},()=>{});
  fs.doc("site/links").onSnapshot(sn=>{siteLinks=sn.exists?(sn.data()||{}):{};render()},()=>{});
  fs.doc("site/banner").onSnapshot(sn=>{annDoc=sn.exists?sn.data():null;paintAnn()},()=>{});
  fs.doc("site/coupons").onSnapshot(sn=>{cpText=sn.exists?String((sn.data()||{}).text||""):"";if($("cm").classList.contains("show"))openCart()},()=>{});
@@ -1152,7 +1141,7 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
   uid=u?u.uid:null;canW=!!u;isAdmin=false;myRep={};paintMyRep();devDocs=[];myDev=null;fbDocs=[];
   if(u){try{isAdmin=(await fs.doc("admins/"+u.uid).get()).exists}catch(e){}}
   applySched();render();
-  $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("dashOpen").hidden=!isAdmin;$("authBtn").textContent="Sign in";$("authBtn").hidden=!!u;{const so=document.getElementById("signOutLink");if(so)so.hidden=!u;const mr=document.getElementById("myRepLink");if(mr)mr.hidden=!u}if(u)$("au").classList.remove("show");
+   $("adminOpen").hidden=!isAdmin;$("revOpen").hidden=!isAdmin;$("dashOpen").hidden=!isAdmin;$("authBtn").textContent="Sign in";$("authBtn").hidden=!!u;{const so=document.getElementById("signOutLink");if(so)so.hidden=!u;const mr=document.getElementById("myRepLink");if(mr)mr.hidden=!u}if(u)$("au").classList.remove("show");
   if(u){if(isAdmin)un.push(fs.collection("developers").onSnapshot(sn=>{devDocs=sn.docs.map(x=>Object.assign({},x.data(),{uid:x.id}));refreshRv()},()=>{}));else un.push(fs.doc("developers/"+u.uid).onSnapshot(d=>{myDev=d.exists?d.data():null;if($("sm").classList.contains("show"))openMine();refreshRv()},()=>{}))}
   if(u&&isAdmin)un.push(fs.collection("feedback").onSnapshot(sn=>{fbDocs=sn.docs.map(x=>Object.assign({},x.data(),{uid:x.id}));refreshRv()},()=>{}));
   if(u)un.push(fs.doc("reports/"+u.uid).onSnapshot(d=>{myRep=d.exists?((d.data()||{}).items||{}):{};paintMyRep()},()=>{}));
@@ -1190,7 +1179,7 @@ function shrink(file,max){max=max||480;return new Promise((res,rej)=>{const url=
  const sp=$("splash"),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
  let done=false;
  const go=()=>{if(done)return;done=true;sp.classList.add("out");document.body.classList.add("ready");setTimeout(()=>sp.remove(),800)};
- if(reduce){go()}else{setTimeout(go,2000);sp.addEventListener("click",go)}
+ if(reduce){go()}else{setTimeout(go,700);sp.addEventListener("click",go)}
  if(!("IntersectionObserver" in window))return;
  const els=document.querySelectorAll(".bx,.ft,.ft2");
  els.forEach(el=>el.classList.add("rv"));
@@ -1206,27 +1195,28 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.ad
 <datalist id="qs"></datalist>
 <div class="modal" id="acc"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 4px">Menu</h2><div id="accB"></div></div></div>
 <div class="modal" id="upm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 4px" id="upH">Post an update</h2>
-<p class="note" style="margin:0 0 10px">Naya version aaya? Yahan likho. Store owner ke dekhne ke baad update live hota hai. Tab tak purana app chalta rehta hai.</p>
+<p class="note" style="margin:0 0 10px">The update goes live after the store owner reviews it. Until then the current version stays available.</p>
 <div class="field"><label for="upV">New version *</label><input id="upV" maxlength="20" placeholder="1.1.0"></div>
-<div class="field"><label for="upN">What's new *</label><textarea id="upN" rows="3" maxlength="200" placeholder="Kya naya hai: naye features, bug fixes…" style="width:100%"></textarea></div>
+<div class="field"><label for="upN">What's new *</label><textarea id="upN" rows="3" maxlength="200" placeholder="New features, bug fixes…" style="width:100%"></textarea></div>
 <div class="field"><label for="upL">New APK / download link (optional)</label><input id="upL" type="url" placeholder="https://www.mediafire.com/file/…"></div>
 <div class="two"><div class="field"><label for="upS">App size (optional)</label><input id="upS" maxlength="12" placeholder="25 MB"></div><div class="field"><label for="upY">YouTube link (optional)</label><input id="upY" type="url" maxlength="300" placeholder="https://youtube.com/…"></div></div>
 <button class="b2" id="upG" type="button" style="width:100%;margin-top:6px">Send update for approval</button><div class="msg" id="upM"></div></div></div>
 <div class="modal" id="fbm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Feedback / idea</h2>
-<p class="note" style="margin:0 0 10px">Koi galti, suggestion ya naya feature chahiye? Yahan likho. Sirf store owner padhega.</p>
-<textarea id="fbT" rows="5" maxlength="500" placeholder="Apna message likho…" style="width:100%"></textarea>
+<p class="note" style="margin:0 0 10px">Found a problem or have an idea? Only the store owner reads this.</p>
+<textarea id="fbT" rows="5" maxlength="500" placeholder="Your message…" style="width:100%"></textarea>
 <button class="b2" id="fbS" type="button" style="width:100%;margin-top:10px">Send</button><div class="msg" id="fbM"></div></div></div>
 <div class="modal" id="dvm"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">Developer account</h2>
-<p class="note" style="margin:0 0 10px">Apna app dalne se pehle ek developer account banao. Store owner use dekhkar manzoor karega.</p>
-<div class="field"><label for="dvN">Developer name (public — apps par dikhega)</label><input id="dvN" maxlength="40" placeholder="Aapka naam ya team ka naam"></div>
+<p class="note" style="margin:0 0 10px">Create a developer account before publishing. The store owner reviews and approves it.</p>
+<div class="field"><label for="dvN">Developer name (public — apps par dikhega)</label><input id="dvN" maxlength="40" placeholder="Your name or team name"></div>
 <div class="field"><label for="dvL">Your channel / website (optional, https://)</label><input id="dvL" type="url" maxlength="200" placeholder="https://youtube.com/@…"></div>
-<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px"><input id="dvA" type="checkbox" style="margin-top:3px"><span>Mere apps mein virus ya nakli/copy kiya hua maal nahi hai, aur unke saare adhikaar mere paas hain. Galat nikla to app hata diya jayega aur account block ho sakta hai.</span></label>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px"><input id="dvA" type="checkbox" style="margin-top:3px"><span>My assistants contain no malware or copied content, and I hold all rights to them. If not, they will be removed and my account may be blocked.</span></label>
 <button class="b2" id="dvS" type="button" style="width:100%">Create developer account</button><div class="msg" id="dvM"></div></div></div>
 <button id="cmpBar" hidden>⇄ Compare</button>
 <div class="modal" id="mrp"><div class="dlg sm"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 6px">My reports</h2><p class="note">Apps you reported and what the store owner decided.</p><div id="mrpL"></div></div></div>
 <div class="modal" id="cmp"><div class="dlg"><button class="x" data-close aria-label="Close">×</button><h2 style="margin:0 0 10px">Compare apps</h2><div id="cmpB"></div></div></div>
-<div id="instBar" hidden><span>📲 AI Nova Store ko app ki tarah install karo</span><button id="instGo" type="button">Install</button><button class="x2" id="instX" type="button" aria-label="Close">×</button></div>
+<div id="instBar" hidden><span>📲 Install AI Nova Store as an app</span><button id="instGo" type="button">Install</button><button class="x2" id="instX" type="button" aria-label="Close">×</button></div>
 <button id="toTop" aria-label="Back to top" hidden>↑</button>
+<script src="market.js"></script>
 <script>
 (function(){try{var m=document.getElementById("micBtn");if(m&&(window.SpeechRecognition||window.webkitSpeechRecognition))m.hidden=false;var h=document.getElementById("hintBar");if(h&&localStorage.getItem("nova_hint")!=="1")h.hidden=false}catch(e){}})();
 (function(){var b=document.getElementById("toTop");if(!b)return;

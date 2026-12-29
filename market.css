@@ -1,0 +1,52 @@
+/* AI NOVA STORE: marketplace design layer (loads after the inline styles in index.html) */
+:root{--g1:#3B6BF0;--g2:#46E0FF;--glass:#141d4ab3}
+[hidden]{display:none!important}
+body{background:radial-gradient(900px 500px at 100% 20%,#5b8cff12,transparent),radial-gradient(900px 500px at 0 70%,#a06bff12,transparent),var(--bg)}
+.pc.ps{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:12px}
+.pc.ps:hover{border:1px solid #5b7cff;box-shadow:0 16px 40px -20px #46e0ff88;transform:translateY(-3px)}
+.pc.ps .ab,.buy .b2,#toTop,.mfb,#instBar button,#hintBar button{background:var(--grad)!important;color:#fff!important}
+.buy .b2[disabled]{opacity:.55}
+.pc.ps .pcat{color:#8fdcff}
+.pc.ps .pmeta{align-items:center}
+.hs .pc.ps{width:176px}
+.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800}
+.tag.free{background:#10382c;color:#5be3a8}
+.tag.prem{background:linear-gradient(120deg,#5b3fd6,#8b4fe0);color:#fff}
+.byl{margin:2px 0 8px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.byl .l,.ci .m .l{background:none;border:0;color:var(--cyan);padding:0;font:inherit}
+.feat{margin:6px 0 0;padding-left:18px;line-height:1.7}
+
+/* categories */
+#cats.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;overflow:visible;padding:0}
+#cats[hidden]{display:none!important}
+.cat{display:grid;gap:6px;justify-items:start;text-align:left;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-3px);border-color:#5b7cff;box-shadow:0 16px 36px -20px #a06bff}
+.cat svg{width:34px;height:34px;padding:6px;border-radius:10px;color:#fff;background:var(--grad)}
+.cat b{font-size:14px;line-height:1.3}.cat span{font-size:12px;color:var(--muted)}
+.cat:first-child{grid-column:1/-1}
+@media(min-width:760px){#cats.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cat:first-child{grid-column:span 2}}
+
+.promo{margin-top:20px;padding:28px;border-radius:26px;border:1px solid #4a5db0;background:radial-gradient(400px 200px at 90% 0,#46e0ff33,transparent),linear-gradient(120deg,#182563,#2b1a5c);display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.promo h2{margin:0 0 6px}.promo p{margin:0;color:#c3cbf0;max-width:48ch}
+
+/* every assistant opens as its own full page */
+#dm{padding:0;place-items:stretch}
+#dm .dlg{width:100%;max-height:100vh;max-height:100dvh;border-radius:0;border:0;padding:56px max(16px,calc((100vw - 1080px)/2)) 40px}
+#dm .x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:14px;z-index:3}
+
+.chk{display:flex;gap:14px;flex-wrap:wrap}.chk label{display:flex;gap:6px;align-items:center;font-weight:500}
+.field .chk input{width:auto}
+fieldset.field{border:0;padding:0}fieldset.field legend{font-size:13px;font-weight:700;margin-bottom:6px}
+.scroll{overflow-x:auto;margin-bottom:8px}
+.drow2{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.drow2 span{min-width:0;overflow-wrap:anywhere}.drow2 small{display:block;color:var(--muted)}
+#acct h2{margin:0 0 10px}#acctTabs{margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:130;width:min(440px,calc(100% - 24px));padding:12px 16px;border-radius:14px;background:#16235a;border:1px solid #46e0ff88;color:#fff;box-shadow:0 12px 30px #0008;text-align:center}
+/* detail page */
+.pd .big{width:128px;height:128px;aspect-ratio:1;font-size:56px}
+@media(min-width:760px){.pd .big{width:100%;height:auto;font-size:110px}}
+.info .l{background:none;border:0;padding:0;color:var(--cyan);font:inherit}
+.ban.solo{padding-bottom:40px}.ban:after{display:none}
+.pd{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.pd{grid-template-columns:200px minmax(0,1fr) 250px}}
+#dm .dlg{overflow-x:hidden}

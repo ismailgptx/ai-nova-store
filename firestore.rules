@@ -30,14 +30,70 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // A listing is either free (price 0) or paid (whole rupees, 1 to 100000).
+    // A paid listing must not carry its download link: that lives in /appFiles.
+    function validListing(d) {
+      return d.get('price', 0) is int
+        && d.get('price', 0) >= 0 && d.get('price', 0) <= 100000
+        && d.get('mrp', 0) == 0
+        && (d.get('price', 0) == 0 || d.get('link', '') == '');
+    }
+
     // Live apps: everyone reads, only admin writes.
-    // Every app must be free: a price above 0 is rejected, even from the admin.
     match /apps/{id} {
       allow read: if true;
-      allow create, update: if isAdmin()
-        && request.resource.data.get('price', 0) == 0
-        && request.resource.data.get('mrp', 0) == 0;
+      allow create, update: if isAdmin() && validListing(request.resource.data);
       allow delete: if isAdmin();
+    }
+
+    // Private download links: admin, the owning developer, or a buyer with a verified purchase.
+    match /appFiles/{id} {
+      allow read: if isAdmin() || (signedIn() && (
+        (resource != null && resource.data.ownerUid == request.auth.uid) || hasPaid(id)));
+      allow write: if isAdmin();
+    }
+    function hasPaid(appId) {
+      return exists(/databases/$(database)/documents/purchases/$(request.auth.uid + '_' + appId))
+        && get(/databases/$(database)/documents/purchases/$(request.auth.uid + '_' + appId)).data.status == 'paid';
+    }
+
+    // Payment records are written only by the server (Cloud Functions bypass these rules).
+    match /orders/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+    match /purchases/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+    // Sales reports carry no buyer identity, so a developer may read their own.
+    match /sales/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.developerUid == request.auth.uid);
+      allow write: if false;
+    }
+
+    // User profiles and wishlist: private to the user and the admin.
+    match /users/{uid} {
+      allow read: if isMe(uid) || isAdmin();
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['name','email','created','lastSeen','wishlist'])
+        && request.resource.data.get('name', '') is string
+        && request.resource.data.get('name', '').size() <= 40
+        && request.resource.data.get('email', '') == request.auth.token.get('email', '')
+        && request.resource.data.get('wishlist', []) is list
+        && request.resource.data.get('wishlist', []).size() <= 100;
+      allow delete: if isAdmin();
+    }
+
+    // Images uploaded by a developer, waiting for approval. Document id: <uid>_<appId>.
+    match /submissionMedia/{id} {
+      allow read: if isAdmin() || (signedIn() && id.split('_')[0] == request.auth.uid);
+      allow create, update: if signedIn() && id.split('_')[0] == request.auth.uid
+        && !isBlocked() && isDev(request.auth.uid)
+        && request.resource.data.keys().hasOnly(['icon','shots'])
+        && request.resource.data.icon is string && request.resource.data.icon.size() <= 200000
+        && request.resource.data.shots is list && request.resource.data.shots.size() <= 5;
+      allow delete: if isAdmin() || (signedIn() && id.split('_')[0] == request.auth.uid);
     }
 
     // Approved reviews: everyone reads, only admin writes.
@@ -75,10 +131,11 @@ service cloud.firestore {
     // Submitted apps: private to the author and the admin until approved. Blocked users cannot write.
     match /submissions/{uid} {
       allow read: if isMe(uid) || isAdmin();
+      // Price and contents here are only a proposal: nothing goes live until the admin approves,
+      // and /apps and /orders re-check the price.
       allow write: if isAdmin() || (isMe(uid) && !isBlocked() && isDev(uid));
     }
 
-    // Developer accounts: a user creates their own (always "pending"); only the admin can approve/reject.
     // Feedback: one message per user (latest overwrites). Only the author and the admin can read it.
     match /feedback/{uid} {
       allow read: if isMe(uid) || isAdmin();
@@ -89,6 +146,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Developer accounts: a user creates their own (always "pending"); only the admin can approve/reject.
     match /developers/{uid} {
       allow read: if isMe(uid) || isAdmin();
       allow create: if isMe(uid) && !isBlocked()
@@ -100,6 +158,8 @@ service cloud.firestore {
       allow update: if isAdmin() || (isMe(uid) && !isBlocked()
         && request.resource.data.status == resource.data.status
         && request.resource.data.keys().hasOnly(['name','link','agreed','status','ts'])
+        // An approved developer cannot rename themselves (stops impersonation).
+        && (resource.data.status != 'approved' || request.resource.data.name == resource.data.name)
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 40);
       allow delete: if isAdmin();

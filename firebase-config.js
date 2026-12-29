@@ -17,3 +17,11 @@ window.NOVA_CONTACT = {
   youtube: "https://youtube.com/@ismailgptx",
   telegram: "https://t.me/hW9dMCXwfHNmYzk1"
 };
+
+// Payments stay OFF until you deploy the Cloud Functions (see SETUP-MARKETPLACE.md).
+// Never put a secret key in this file: everything here is public.
+window.NOVA_PAYMENTS = {
+  enabled: false,        // true after the functions are deployed
+  testMode: true,        // shows a "test mode" notice; keep true while using rzp_test_ keys
+  region: "asia-south1"
+};

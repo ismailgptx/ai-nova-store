@@ -226,3 +226,7 @@ VERSION 24: GOOGLE SEARCH
   - Dhyan: robots.txt nahi banayi, kyunki github.io par project site ke liye Google use root se padhta hai, is folder se nahi.
 
 VERSION 25: Google verification ki asli HTML tag (p9-oOgl...) laga di (purani DNS wali token hata di).
+
+
+MARKETPLACE UPDATE (free + paid)
+  Read SETUP-MARKETPLACE.md. It replaces VERSION 13 (all apps free).
