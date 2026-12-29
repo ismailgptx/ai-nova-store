@@ -127,7 +127,13 @@ const canOpen = a => isAdmin || (!!uid && (!!owned[a.id] || a.ownerUid === uid))
 const paidCardBtn = a => `<button class="ab" data-d="${safe(a.id)}">${canOpen(a) ? "Open" : "Buy Now"}</button>`;
 function paidMainBtn(a) {
   if (canOpen(a)) return `<button class="b2" data-get="${safe(a.id)}">Get your download</button>`;
-  if (!PAY.enabled) return `<button class="b2" disabled>Buy Now (payments opening soon)</button>`;
+  if (!PAY.enabled) {
+    // Manual sale: the buyer chats with the store owner, who sends the file after checking the payment.
+    const wa = String(contactNow().whatsapp || "").replace(/\D/g, "");
+    if (wa.length < 8) return `<button class="b2" disabled>Buy Now (payments opening soon)</button>`;
+    const msg = `Hello, I want to buy "${a.name}" (${money(a.price)}) from AI NOVA STORE.`;
+    return `<a class="b2" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer">Buy on WhatsApp · ${money(a.price)}</a><p class="note">You pay the store owner directly. After checking the payment, the owner sends your download on WhatsApp.</p>`;
+  }
   return `<button class="b2" data-buy="${safe(a.id)}">Buy Now · ${money(a.price)}</button>${PAY.testMode ? '<p class="note">Test mode: no real money is taken.</p>' : ""}`;
 }
 async function revealDownload(btn) {
