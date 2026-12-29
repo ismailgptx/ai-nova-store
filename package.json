@@ -1,0 +1,11 @@
+{
+  "name": "ainova-functions",
+  "private": true,
+  "main": "index.js",
+  "engines": { "node": "24" },
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "firebase-admin": "^13.5.0",
+    "firebase-functions": "^7.0.0"
+  }
+}
